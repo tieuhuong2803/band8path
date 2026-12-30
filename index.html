@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Band8Path — Lộ trình 5 tháng chinh phục IELTS 8.0</title>
+  <meta name="description" content="Ứng dụng học tiếng Anh và luyện thi IELTS theo lộ trình 5 tháng (20 tuần / 150 ngày) hướng tới Band 8.0: kiểm tra đầu vào, từ vựng SRS, Listening, Reading, Writing và Speaking." />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --sidebar: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --link: #0369a1;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #0284c7;
+      --chart-2: #0f766e;
+      --chart-3: #d97706;
+      --chart-4: #be185d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --sidebar: #0f172a;
+        --card: #111c2d;
+        --border: #233044;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #2dd4bf;
+        --primary-foreground: #042f2e;
+        --link: #38bdf8;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #38bdf8;
+        --chart-2: #2dd4bf;
+        --chart-3: #fbbf24;
+        --chart-4: #fb7185;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .flashcard-wrap { perspective: 1000px; }
+    .flashcard-inner {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .flashcard-inner.flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .soft-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .subtle-surface {
+      background: color-mix(in srgb, var(--foreground) 4%, transparent);
+    }
+    .tint-primary {
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary);
+    }
+    .tint-success {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+    }
+    .tint-warning {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+    }
+    .tint-error {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+    }
+    .nav-btn {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .nav-btn:not(.active):hover {
+      background: color-mix(in srgb, var(--foreground) 6%, transparent);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    }
+    .input-field {
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .toast-enter {
+      animation: toastSlide 0.22s ease-out;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hl-cohesive {
+      background: color-mix(in srgb, var(--chart-2) 22%, transparent);
+      border-radius: 4px;
+      padding: 0 3px;
+    }
+    .hl-academic {
+      background: color-mix(in srgb, var(--success) 22%, transparent);
+      border-radius: 4px;
+      padding: 0 3px;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    @media (max-width: 639px) {
+      .writing-textarea { min-height: 220px; }
+    }
+    @media (min-width: 640px) {
+      .writing-textarea { min-height: 300px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div id="app" class="flex flex-col lg:flex-row min-h-screen w-full min-w-0">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-[var(--sidebar)] border-r border-[var(--border)] p-4 gap-5 sticky top-0 h-screen overflow-y-auto">
+      <div class="flex items-center gap-3 px-1">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm shrink-0" style="background: var(--primary); color: var(--primary-foreground);">B8</div>
+        <div class="min-w-0">
+          <div class="font-bold text-sm leading-tight truncate">Band8Path</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">IELTS 8.0 · 5 tháng</div>
+        </div>
+      </div>
+
+      <nav id="desktop-nav" class="flex flex-col gap-1" aria-label="Điều hướng chính"></nav>
+
+      <div class="mt-auto space-y-3 pt-4 border-t border-[var(--border)]">
+        <div class="soft-card p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">Mục tiêu</span>
+            <span class="font-semibold tabular" id="sidebar-target">Band 8.0</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">Ước lượng hiện tại</span>
+            <span class="font-semibold tabular" id="sidebar-current">5.5</span>
+          </div>
+          <div class="w-full h-2 rounded-full overflow-hidden subtle-surface">
+            <div id="sidebar-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--primary);"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span id="sidebar-day-label">Ngày 1 / 150</span>
+            <span id="sidebar-streak-label" class="font-medium">0 ngày streak</span>
+          </div>
+        </div>
+        <button id="sidebar-quick-reset-demo" type="button" class="w-full text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] py-1.5 text-center transition-colors">
+          Cài đặt &amp; sao lưu dữ liệu
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Header & Scrollable Nav -->
+    <header class="lg:hidden sticky top-0 z-30 bg-[var(--sidebar)] border-b border-[var(--border)]">
+      <div class="flex items-center justify-between gap-3 px-4 py-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--primary); color: var(--primary-foreground);">B8</div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm leading-tight truncate">Band8Path</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate" id="mobile-subtitle">IELTS 8.0 · Ngày 1/150</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full tint-primary tabular" id="mobile-band-badge">Band 5.5</span>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="flex items-center gap-1.5 px-3 pb-2.5 overflow-x-auto no-scrollbar whitespace-nowrap" aria-label="Điều hướng di động"></nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+      <div id="view-container" class="fade-in min-w-0"></div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
+
+  <script>
+    /* ================================================================
+       Band8Path — Self-contained 5-Month IELTS 8.0 Learning Engine
+       All state persists in localStorage. No backend required.
+    ================================================================ */
+
+    const STORAGE_KEY = 'band8path_state_v1';
+
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Tổng quan', short: 'Tổng quan', icon: 'home' },
+      { id: 'roadmap', label: 'Lộ trình 5 tháng', short: 'Lộ trình', icon: 'map' },
+      { id: 'placement', label: 'Kiểm tra đầu vào', short: 'Đầu vào', icon: 'compass' },
+      { id: 'vocab', label: 'Từ vựng SRS', short: 'Từ vựng', icon: 'cards' },
+      { id: 'practice', label: 'Listening & Reading', short: 'Nghe & Đọc', icon: 'book' },
+      { id: 'writing', label: 'Writing Studio', short: 'Writing', icon: 'pen' },
+      { id: 'speaking', label: 'Speaking Lab', short: 'Speaking', icon: 'mic' },
+      { id: 'settings', label: 'Cài đặt', short: 'Cài đặt', icon: 'settings' }
+    ];
+
+    const ICONS = {
+      home: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>',
+      map: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg>',
+      compass: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+      cards: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>',
+      book: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+      pen: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      mic: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>',
+      settings: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>',
+      volume: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>',
+      check: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      clock: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>',
+      chevronDown: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+      flame: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-2 6-2 9a4 4 0 0 0 8 0c0-3-2-5-2-7 3 2 5 6 5 9a9 9 0 1 1-18 0c0-4 3-7 5-9 0 2 1 3 2 3 0-2 1-4 2-5Z"/></svg>',
+      arrowRight: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>'
+    };
+
+    /* ======================== 5-MONTH CURRICULUM (20 WEEKS / 150 DAYS) ======================== */
+    const PHASES = [
+      {
+        id: 1,
+        months: 'Tháng 1',
+        title: 'Nền tảng & Chiến thuật cốt lõi',
+        targetBand: 6.0,
+        weeks: [1, 2, 3, 4],
+        summary: 'Chuẩn hóa ngữ pháp câu phức, phát âm IPA, kỹ thuật skimming/scanning, cấu trúc Task 1 Overview và Speaking Part 1 tự nhiên.'
+      },
+      {
+        id: 2,
+        months: 'Tháng 2',
+        title: 'Tăng tốc Reading & Listening',
+        targetBand: 6.5,
+        weeks: [5, 6, 7, 8],
+        summary: 'Làm chủ paraphrase, nhận diện bẫy distractor trong Listening, luyện TFNG/Matching Headings và xây vốn từ học thuật theo chủ đề.'
+      },
+      {
+        id: 3,
+        months: 'Tháng 3',
+        title: 'Bứt phá Writing & Speaking',
+        targetBand: 7.0,
+        weeks: [9, 10, 11, 12],
+        summary: 'Lập luận Task 2 chặt chẽ (PEEL), liên kết mạch lạc chuẩn Band 8.0, kể chuyện Part 2 mượt mà và phản biện Part 3 sâu sắc.'
+      },
+      {
+        id: 4,
+        months: 'Tháng 4',
+        title: 'Nâng chuẩn Band 7.5–8.0',
+        targetBand: 7.5,
+        weeks: [13, 14, 15, 16],
+        summary: 'Xử lý dạng khó (Map, Process, Matching Information, Section 4), dùng collocations & cấu trúc đảo ngữ/nhấn mạnh tự nhiên.'
+      },
+      {
+        id: 5,
+        months: 'Tháng 5',
+        title: 'Thực chiến đề thi & Ổn định 8.0',
+        targetBand: 8.0,
+        weeks: [17, 18, 19, 20],
+        summary: 'Thi thử full 4 kỹ năng bấm giờ nghiêm ngặt, phân tích lỗi sai hệ thống, nước rút kỹ năng yếu và giữ vững tâm lý phòng thi.'
+      }
+    ];
+
+    const WEEK_TEMPLATES = [
+      { week: 1, phase: 1, topic: 'Kiểm tra đầu vào & Phát âm chuẩn', reading: 'Skimming lấy ý chính bài ngắn', listening: 'Section 1: Số, ngày tháng & đánh vần', writing: 'Cấu trúc câu đơn, ghép & phức', speaking: 'Part 1: Giới thiệu & thói quen', vocabTopic: 'Education', action: 'placement' },
+      { week: 2, phase: 1, topic: 'Ngữ pháp nền tảng & Word Forms', reading: 'Scanning tìm tên riêng & số liệu', listening: 'Section 1: Đặt chỗ & form completion', writing: 'Task 1 Line Graph: Động từ xu hướng', speaking: 'Part 1: Công việc & học tập', vocabTopic: 'Economy & Work', action: 'vocab' },
+      { week: 3, phase: 1, topic: 'Paraphrase cốt lõi cho 4 kỹ năng', reading: 'Gap-fill & Summary Completion', listening: 'Section 2: Bắt từ khóa chuyển ý', writing: 'Task 1 Overview chuẩn xác', speaking: 'Part 1: Sở thích & nơi ở', vocabTopic: 'Environment', action: 'practice' },
+      { week: 4, phase: 1, topic: 'Củng cố Tháng 1 & Mini Mock 1', reading: 'Mini Test: 2 passages bấm giờ', listening: 'Mini Test: Section 1 + 2', writing: 'Viết hoàn chỉnh 1 bài Task 1 (150+ từ)', speaking: 'Thu âm 5 câu Part 1 tự chấm', vocabTopic: 'Technology', action: 'writing' },
+
+      { week: 5, phase: 2, topic: 'True / False / Not Given chuyên sâu', reading: 'Phân biệt False vs Not Given', listening: 'Section 2: Map & Plan labelling', writing: 'Task 2: Phân tích đề & mở bài', speaking: 'Part 2: Kỹ thuật lập dàn ý 1 phút', vocabTopic: 'Society & Health', action: 'practice' },
+      { week: 6, phase: 2, topic: 'Multiple Choice & Bẫy Distractor', reading: 'Elimination cho MCQ dài', listening: 'Section 3: Theo dõi nhiều người nói', writing: 'Task 2: Viết đoạn thân bài PEEL', speaking: 'Part 2: Miêu tả người & kỷ niệm', vocabTopic: 'Media & Culture', action: 'speaking' },
+      { week: 7, phase: 2, topic: 'Matching Headings & Luận điểm', reading: 'Đọc câu chủ đề & cấu trúc đoạn', listening: 'Section 3: Đồng ý / phản đối tinh tế', writing: 'Task 2: Opinion Essay hoàn chỉnh', speaking: 'Part 2: Miêu tả nơi chốn & vật', vocabTopic: 'Crime & Law', action: 'writing' },
+      { week: 8, phase: 2, topic: 'Củng cố Tháng 2 & Mini Mock 2', reading: 'Full Reading 3 passages (60p)', listening: 'Full Listening 4 sections (30p)', writing: 'Task 2 Discussion Essay bấm giờ', speaking: 'Mock Part 1 + Part 2 hoàn chỉnh', vocabTopic: 'Writing Cohesion', action: 'practice' },
+
+      { week: 9, phase: 3, topic: 'Cohesion & Mạch lạc Band 8.0', reading: 'Yes / No / Not Given & thái độ tác giả', listening: 'Section 4: Nghe bài giảng học thuật', writing: 'Task 2: Referencing & liên kết ngầm', speaking: 'Part 3: Công thức trả lời OREO', vocabTopic: 'Writing Cohesion', action: 'writing' },
+      { week: 10, phase: 3, topic: 'Collocations học thuật & Task 1 Bar/Pie', reading: 'Sentence Completion & suy luận', listening: 'Section 4: Nhận diện signpost language', writing: 'Task 1 Bar Chart & Pie Chart so sánh', speaking: 'Part 3: So sánh quá khứ - hiện tại', vocabTopic: 'Economy & Work', action: 'vocab' },
+      { week: 11, phase: 3, topic: 'Lập luận phản biện & Nuance', reading: 'Matching Sentence Endings', listening: 'Note Completion tốc độ 1.1x', writing: 'Task 2: Problem–Solution Essay', speaking: 'Part 3: Dự đoán xu hướng tương lai', vocabTopic: 'Technology', action: 'speaking' },
+      { week: 12, phase: 3, topic: 'Củng cố Tháng 3 & Full Mock 1', reading: 'Đề full Reading: phân tích câu sai', listening: 'Đề full Listening: chép chính tả 5p', writing: 'Full Writing Task 1 + Task 2 (60p)', speaking: 'Full Speaking Part 1–3 tự chấm', vocabTopic: 'Education', action: 'writing' },
+
+      { week: 13, phase: 4, topic: 'Task 1 Map, Process & Table', reading: 'Matching Information (khó)', listening: 'Shadowing tăng tốc phản xạ âm nối', writing: 'Task 1 Process & Map (bị động học thuật)', speaking: 'Idioms tự nhiên đúng ngữ cảnh', vocabTopic: 'Environment', action: 'writing' },
+      { week: 14, phase: 4, topic: 'Ngữ pháp Band 8.0 & Giảm lỗi vặt', reading: 'Đọc sâu bài khoa học / triết học', listening: 'Luyện tốc độ 1.15x giữ độ chính xác', writing: 'Mệnh đề quan hệ rút gọn & đảo ngữ', speaking: 'Part 3: Lập luận đa chiều, hedging', vocabTopic: 'Crime & Law', action: 'speaking' },
+      { week: 15, phase: 4, topic: 'Tối ưu Lexical Resource & Tone', reading: 'Luyện tốc độ: 17p / passage', listening: 'Sửa triệt để lỗi số ít/nhiều & chính tả', writing: 'Nâng cấp từ vựng tránh lặp trong bài', speaking: 'Kiểm soát ngữ điệu & stress câu', vocabTopic: 'Society & Health', action: 'vocab' },
+      { week: 16, phase: 4, topic: 'Củng cố Tháng 4 & Full Mock 2', reading: 'Full Reading dưới áp lực 55 phút', listening: 'Full Listening + rà lỗi distractor', writing: 'Task 2 Two-Part Question (40p)', speaking: 'Mock phỏng vấn liên tục 14 phút', vocabTopic: 'Media & Culture', action: 'practice' },
+
+      { week: 17, phase: 5, topic: 'Thực chiến tuần 1: Full Test Series', reading: 'Full Mock Test 3 + error log', listening: 'Full Mock Test 3 + audio review', writing: 'Viết 2 bộ Task 1 + Task 2 bấm giờ', speaking: 'Luyện 10 đề Part 2 hay gặp', vocabTopic: 'Education', action: 'practice' },
+      { week: 18, phase: 5, topic: 'Thực chiến tuần 2: Vá lỗ hổng cá nhân', reading: 'Đào sâu 2 dạng bài hay sai nhất', listening: 'Luyện chuyên sâu Section 3 & 4', writing: 'Sửa lại bài cũ lên chuẩn Band 8.0', speaking: 'Tối ưu Part 3 câu hỏi trừu tượng', vocabTopic: 'Technology', action: 'writing' },
+      { week: 19, phase: 5, topic: 'Thực chiến tuần 3: Ổn định tốc độ', reading: 'Full Mock Test 4 & 5 liên tiếp', listening: 'Full Mock Test 4 & 5 (mục tiêu 35+/40)', writing: 'Hoàn thiện checklist 5p cuối bài', speaking: 'Thu âm, nghe lại & sửa filler words', vocabTopic: 'Writing Cohesion', action: 'speaking' },
+      { week: 20, phase: 5, topic: 'Nước rút & Tâm lý phòng thi 8.0', reading: 'Ôn lại error log & chiến thuật nhanh', listening: 'Nghe duy trì phản xạ 20p/ngày', writing: 'Đọc lại 5 bài mẫu tốt nhất của bạn', speaking: 'Khởi động nói 15p tự tin trước thi', vocabTopic: 'Society & Health', action: 'dashboard' }
+    ];
+
+    function buildRoadmap() {
+      const weeks = [];
+      let dayNum = 1;
+      for (const tpl of WEEK_TEMPLATES) {
+        const days = [];
+        for (let d = 1; d <= 7; d++) {
+          const id = `d${dayNum}`;
+          let title = '';
+          let tasks = [];
+          if (d === 1) {
+            title = `Khởi động tuần ${tpl.week}: ${tpl.topic}`;
+            tasks = [
+              { id: `${id}_t1`, text: `Ôn 12 từ vựng SRS chủ đề "${tpl.vocabTopic}"`, mins: 25, link: 'vocab', skill: 'vocab' },
+              { id: `${id}_t2`, text: `Reading: ${tpl.reading}`, mins: 45, link: 'practice', skill: 'reading' },
+              { id: `${id}_t3`, text: `Nghe phát âm & shadow đoạn ngắn`, mins: 25, link: 'speaking', skill: 'speaking' }
+            ];
+          } else if (d === 2) {
+            title = `Nghe & Phân tích cấu trúc`;
+            tasks = [
+              { id: `${id}_t1`, text: `Listening: ${tpl.listening}`, mins: 40, link: 'practice', skill: 'listening' },
+              { id: `${id}_t2`, text: `Ghi chú 5 paraphrase đắt giá từ transcript`, mins: 25, link: 'vocab', skill: 'vocab' },
+              { id: `${id}_t3`, text: `Speaking: ${tpl.speaking}`, mins: 30, link: 'speaking', skill: 'speaking' }
+            ];
+          } else if (d === 3) {
+            title = `Chuyên sâu Writing`;
+            tasks = [
+              { id: `${id}_t1`, text: `Writing: ${tpl.writing}`, mins: 50, link: 'writing', skill: 'writing' },
+              { id: `${id}_t2`, text: `Tự rà soát lỗi ngữ pháp & từ nối bằng bộ chấm`, mins: 20, link: 'writing', skill: 'writing' },
+              { id: `${id}_t3`, text: `Ôn nhanh thẻ SRS đến hạn`, mins: 20, link: 'vocab', skill: 'vocab' }
+            ];
+          } else if (d === 4) {
+            title = `Đọc sâu & Tư duy phản biện`;
+            tasks = [
+              { id: `${id}_t1`, text: `Reading luyện tập bấm giờ & kiểm tra bằng chứng`, mins: 45, link: 'practice', skill: 'reading' },
+              { id: `${id}_t2`, text: `Luyện nói trả lời mở rộng kèm ví dụ cụ thể`, mins: 30, link: 'speaking', skill: 'speaking' },
+              { id: `${id}_t3`, text: `Thêm 3 từ mới bạn gặp vào kho SRS`, mins: 15, link: 'vocab', skill: 'vocab' }
+            ];
+          } else if (d === 5) {
+            title = `Listening + Nâng cấp bài viết`;
+            tasks = [
+              { id: `${id}_t1`, text: `Listening: Luyện lại dạng câu sai & tốc độ nghe`, mins: 40, link: 'practice', skill: 'listening' },
+              { id: `${id}_t2`, text: `Viết lại 1 đoạn văn lên chuẩn collocations 8.0`, mins: 35, link: 'writing', skill: 'writing' },
+              { id: `${id}_t3`, text: `Ôn thẻ SRS & đọc to ví dụ`, mins: 20, link: 'vocab', skill: 'vocab' }
+            ];
+          } else if (d === 6) {
+            title = `Tổng hợp thực hành cuối tuần`;
+            tasks = [
+              { id: `${id}_t1`, text: `Mini/Full test: ${tpl.reading}`, mins: 55, link: tpl.action === 'placement' ? 'placement' : 'practice', skill: 'reading' },
+              { id: `${id}_t2`, text: `Thu âm Speaking 1 chủ đề hoàn chỉnh & tự chấm`, mins: 25, link: 'speaking', skill: 'speaking' },
+              { id: `${id}_t3`, text: `Ghi chép error log (3 lỗi cần tránh tuần sau)`, mins: 20, link: 'roadmap', skill: 'writing' }
+            ];
+          } else {
+            title = `Ôn tập nhẹ & Phục hồi năng lượng`;
+            tasks = [
+              { id: `${id}_t1`, text: `Ôn toàn bộ từ vựng SRS đến hạn tuần ${tpl.week}`, mins: 25, link: 'vocab', skill: 'vocab' },
+              { id: `${id}_t2`, text: `Nghe podcast / TED tiếng Anh thư giãn 20 phút`, mins: 20, link: 'practice', skill: 'listening' }
+            ];
+          }
+          days.push({ dayNum, id, dayInWeek: d, title, tasks });
+          dayNum++;
+        }
+        weeks.push({ ...tpl, days });
+      }
+      // 10 bonus capstone sprint days (Day 141 - 150) embedded as Milestone Review
+      const bonusDays = [];
+      const capstoneTitles = [
+        'Ngày 141: Tổng duyệt Listening Section 1–2',
+        'Ngày 142: Tổng duyệt Listening Section 3–4',
+        'Ngày 143: Reading Speed Drill (55 phút)',
+        'Ngày 144: Soát lại 20 collocations Task 2',
+        'Ngày 145: Viết Task 1 hoàn chỉnh (20 phút)',
+        'Ngày 146: Viết Task 2 hoàn chỉnh (40 phút)',
+        'Ngày 147: Mô phỏng phòng thi Speaking 14p',
+        'Ngày 148: Rà soát danh sách lỗi cá nhân',
+        'Ngày 149: Ôn nhẹ, nghỉ ngơi & chuẩn bị giấy tờ',
+        'Ngày 150: Chạm mốc IELTS Band 8.0!'
+      ];
+      capstoneTitles.forEach((ct, idx) => {
+        const dn = 141 + idx;
+        const id = `d${dn}`;
+        bonusDays.push({
+          dayNum: dn,
+          id,
+          dayInWeek: idx + 1,
+          title: ct,
+          tasks: [
+            { id: `${id}_t1`, text: idx < 9 ? 'Hoàn thành bài rà soát trọng tâm theo tiêu đề ngày' : 'Tự tin bước vào kỳ thi chính thức!', mins: idx < 8 ? 45 : 20, link: idx < 3 ? 'practice' : idx < 6 ? 'writing' : idx === 6 ? 'speaking' : 'dashboard', skill: idx < 2 ? 'listening' : idx === 2 ? 'reading' : idx < 6 ? 'writing' : 'speaking' },
+            { id: `${id}_t2`, text: 'Ôn nhẹ 10 từ vựng chủ chốt SRS', mins: 15, link: 'vocab', skill: 'vocab' }
+          ]
+        });
+      });
+      weeks.push({
+        week: 21,
+        phase: 5,
+        topic: '10 ngày về đích (Ngày 141–150)',
+        reading: 'Speed drill & error log',
+        listening: 'Audio phản xạ nhẹ',
+        writing: 'Checklist Band 8.0',
+        speaking: 'Mock tự tin 14p',
+        vocabTopic: 'Writing Cohesion',
+        action: 'dashboard',
+        days: bonusDays
+      });
+      return weeks;
+    }
+
+    const ROADMAP_WEEKS = buildRoadmap();
+    const ALL_DAYS = ROADMAP_WEEKS.flatMap(w => w.days.map(d => ({ ...d, week: w.week, phase: w.phase, weekTopic: w.topic })));
+    const TOTAL_DAYS = ALL_DAYS.length; // 150
+
+    /* ======================== VOCABULARY BANK (BAND 7.5 - 8.5) ======================== */
+    const DEFAULT_VOCAB = [
+      // Education
+      { id: 'v1', word: 'pedagogical', ipa: '/ˌped.əˈɡɒdʒ.ɪ.kəl/', pos: 'adj', topic: 'Education', en: 'relating to teaching methods and the practice of education', vi: 'thuộc phương pháp sư phạm', collocations: ['pedagogical approach', 'pedagogical innovation'], example: 'Modern schools are adopting more student-centered pedagogical approaches to foster critical thinking.', paraphrase: 'instructional, teaching-related' },
+      { id: 'v2', word: 'holistic', ipa: '/həˈlɪs.tɪk/', pos: 'adj', topic: 'Education', en: 'dealing with or treating the whole of something, not just a part', vi: 'toàn diện', collocations: ['holistic development', 'holistic education'], example: 'A holistic education nurtures emotional intelligence alongside academic competence.', paraphrase: 'comprehensive, well-rounded' },
+      { id: 'v3', word: 'curriculum', ipa: '/kəˈrɪk.jə.ləm/', pos: 'n', topic: 'Education', en: 'the subjects comprising a course of study in a school', vi: 'chương trình giảng dạy', collocations: ['core curriculum', 'overhaul the curriculum'], example: 'Many educators argue that financial literacy should be embedded into the core curriculum.', paraphrase: 'syllabus, course of study' },
+      { id: 'v4', word: ' Rote learning', ipa: '/ˈrəʊt ˌlɜː.nɪŋ/', pos: 'n', topic: 'Education', en: 'memorization based on repetition without deep understanding', vi: 'học vẹt, học thuộc lòng máy móc', collocations: ['rely heavily on rote learning', 'move away from rote learning'], example: 'Over-reliance on rote learning leaves graduates ill-prepared for complex problem solving.', paraphrase: 'mechanical memorization' },
+      { id: 'v5', word: 'cognitive', ipa: '/ˈkɒɡ.nə.tɪv/', pos: 'adj', topic: 'Education', en: 'connected with mental processes of understanding', vi: 'thuộc nhận thức', collocations: ['cognitive development', 'cognitive load'], example: 'Bilingualism has been shown to yield measurable cognitive benefits later in life.', paraphrase: 'intellectual, mental' },
+      { id: 'v6', word: 'dropout rate', ipa: '/ˈdrɒp.aʊt reɪt/', pos: 'n', topic: 'Education', en: 'the proportion of students leaving school before finishing', vi: 'tỷ lệ bỏ học', collocations: ['curb the dropout rate', 'soaring dropout rate'], example: 'Targeted scholarship programs can significantly curb the dropout rate among low-income youths.', paraphrase: 'attrition rate' },
+
+      // Environment
+      { id: 'v7', word: 'mitigate', ipa: '/ˈmɪt.ɪ.ɡeɪt/', pos: 'v', topic: 'Environment', en: 'to make something less severe, serious, or painful', vi: 'giảm thiểu tác hại', collocations: ['mitigate climate change', 'mitigate the impact'], example: 'Investing in renewable energy is essential to mitigate the long-term impacts of carbon emissions.', paraphrase: 'alleviate, lessen, curb' },
+      { id: 'v8', word: 'irreversible', ipa: '/ˌɪr.ɪˈvɜː.sə.bəl/', pos: 'adj', topic: 'Environment', en: 'impossible to change back to a previous condition', vi: 'không thể đảo ngược', collocations: ['irreversible damage', 'irreversible loss'], example: 'Unchecked deforestation causes irreversible damage to fragile rainforest ecosystems.', paraphrase: 'permanent, irreparable' },
+      { id: 'v9', word: 'biodiversity', ipa: '/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/', pos: 'n', topic: 'Environment', en: 'the variety of plant and animal life in a habitat', vi: 'đa dạng sinh học', collocations: ['preserve biodiversity', 'loss of biodiversity'], example: 'Marine reserves play a crucial role in preserving coastal biodiversity.', paraphrase: 'ecological variety' },
+      { id: 'v10', word: 'carbon footprint', ipa: '/ˈkɑː.bən ˈfʊt.prɪnt/', pos: 'n', topic: 'Environment', en: 'total greenhouse gases caused directly or indirectly by an activity', vi: 'dấu chân carbon (lượng khí thải)', collocations: ['offset one’s carbon footprint', 'shrink carbon footprint'], example: 'Public transit initiatives enable commuters to shrink their daily carbon footprint.', paraphrase: 'emission level' },
+      { id: 'v11', word: 'sustainable', ipa: '/səˈsteɪ.nə.bəl/', pos: 'adj', topic: 'Environment', en: 'able to be maintained without depleting natural resources', vi: 'bền vững', collocations: ['sustainable development', 'environmentally sustainable'], example: 'Transitioning to a circular economy is vital for sustainable urban growth.', paraphrase: 'eco-friendly, viable long-term' },
+      { id: 'v12', word: 'deplete', ipa: '/dɪˈpliːt/', pos: 'v', topic: 'Environment', en: 'to reduce a resource to a dangerously low level', vi: 'làm cạn kiệt', collocations: ['deplete natural resources', 'severely depleted'], example: 'Industrial overfishing has severely depleted fish stocks across major oceans.', paraphrase: 'exhaust, drain' },
+
+      // Technology
+      { id: 'v13', word: 'ubiquitous', ipa: '/juːˈbɪk.wɪ.təs/', pos: 'adj', topic: 'Technology', en: 'seeming to be everywhere at the same time', vi: 'có mặt khắp nơi', collocations: ['ubiquitous technology', 'become ubiquitous'], example: 'Smartphones have become so ubiquitous that few citizens can imagine working without them.', paraphrase: 'pervasive, omnipresent' },
+      { id: 'v14', word: 'obsolete', ipa: '/ˌɒb.səˈliːt/', pos: 'adj', topic: 'Technology', en: 'no longer produced or used; out of date', vi: 'lỗi thời, không còn dùng', collocations: ['render obsolete', 'rapidly become obsolete'], example: 'Automation threatens to render certain routine clerical jobs obsolete within a decade.', paraphrase: 'outdated, archaic' },
+      { id: 'v15', word: 'disruptive', ipa: '/dɪsˈrʌp.tɪv/', pos: 'adj', topic: 'Technology', en: 'causing radical change in an industry or market', vi: 'tạo bước ngoặt phá vỡ mô hình cũ', collocations: ['disruptive innovation', 'disruptive technology'], example: 'Artificial intelligence is a disruptive innovation reshaping healthcare diagnostics.', paraphrase: 'transformative, game-changing' },
+      { id: 'v16', word: 'digital divide', ipa: '/ˈdɪdʒ.ɪ.təl dɪˈvaɪd/', pos: 'n', topic: 'Technology', en: 'the gulf between those with and without ready access to digital tech', vi: 'khoảng cách số', collocations: ['bridge the digital divide', 'widen the digital divide'], example: 'Affordable broadband is necessary to bridge the digital divide in rural communities.', paraphrase: 'technological inequality' },
+      { id: 'v17', word: 'proliferation', ipa: '/prəˌlɪf.əˈreɪ.ʃən/', pos: 'n', topic: 'Technology', en: 'rapid increase in the number or amount of something', vi: 'sự gia tăng nhanh chóng', collocations: ['proliferation of social media', 'rapid proliferation'], example: 'The proliferation of misinformation poses a serious threat to public trust.', paraphrase: 'rapid spread, surge' },
+      { id: 'v18', word: 'streamline', ipa: '/ˈstriːm.laɪn/', pos: 'v', topic: 'Technology', en: 'make a system or process more efficient and simpler', vi: 'tinh gọn, tối ưu quy trình', collocations: ['streamline operations', 'streamline workflow'], example: 'Cloud-based platforms allow small enterprises to streamline their administrative operations.', paraphrase: 'optimize, simplify' },
+
+      // Society & Health
+      { id: 'v19', word: 'sedentary', ipa: '/ˈsed.ən.tər.i/', pos: 'adj', topic: 'Society & Health', en: 'characterized by much sitting and little physical exercise', vi: 'ít vận động', collocations: ['sedentary lifestyle', 'sedentary habits'], example: 'A predominantly sedentary lifestyle is strongly linked to chronic cardiovascular diseases.', paraphrase: 'inactive, desk-bound' },
+      { id: 'v20', word: 'disparity', ipa: '/dɪˈspær.ə.ti/', pos: 'n', topic: 'Society & Health', en: 'a great difference or inequality between things', vi: 'sự chênh lệch, bất bình đẳng', collocations: ['income disparity', 'stark disparity'], example: 'Governments must enact progressive taxation to reduce stark income disparity.', paraphrase: 'inequality, gap' },
+      { id: 'v21', word: 'alleviate', ipa: '/əˈliː.vi.eɪt/', pos: 'v', topic: 'Society & Health', en: 'make suffering, deficiency, or a problem less severe', vi: 'làm dịu đi, giảm bớt', collocations: ['alleviate poverty', 'alleviate congestion'], example: 'Expanding subsidized housing helps alleviate the burden of living costs for young families.', paraphrase: 'ease, relieve' },
+      { id: 'v22', word: 'longevity', ipa: '/lɒnˈdʒev.ə.ti/', pos: 'n', topic: 'Society & Health', en: 'long life or long existence', vi: 'tuổi thọ cao', collocations: ['increased longevity', 'promote longevity'], example: 'Advances in preventive medicine have markedly increased human longevity worldwide.', paraphrase: 'life expectancy' },
+      { id: 'v23', word: 'affluent', ipa: '/ˈæf.lu.ənt/', pos: 'adj', topic: 'Society & Health', en: 'having a great deal of money; wealthy', vi: 'giàu có, sung túc', collocations: ['affluent nations', 'affluent households'], example: 'Obesity rates have risen disproportionately even within affluent societies.', paraphrase: 'wealthy, prosperous' },
+      { id: 'v24', word: 'detrimental', ipa: '/ˌdet.rɪˈmen.təl/', pos: 'adj', topic: 'Society & Health', en: 'tending to cause harm or damage', vi: 'gây hại, bất lợi', collocations: ['detrimental effect on', 'profoundly detrimental'], example: 'Chronic sleep deprivation exerts a detrimental effect on memory consolidation.', paraphrase: 'harmful, adverse' },
+
+      // Economy & Work
+      { id: 'v25', word: 'lucrative', ipa: '/ˈluː.krə.tɪv/', pos: 'adj', topic: 'Economy & Work', en: 'producing a great deal of profit or money', vi: 'sinh lợi cao, béo bở', collocations: ['lucrative career', 'lucrative market'], example: 'Software engineering remains a lucrative career path for analytical graduates.', paraphrase: 'profitable, rewarding' },
+      { id: 'v26', word: 'incentive', ipa: '/ɪnˈsen.tɪv/', pos: 'n', topic: 'Economy & Work', en: 'something that motivates or encourages someone to act', vi: 'động lực, chính sách khuyến khích', collocations: ['financial incentive', 'strong incentive to'], example: 'Tax credits serve as a powerful incentive for firms to adopt green technologies.', paraphrase: 'motivation, stimulus' },
+      { id: 'v27', word: 'stagnant', ipa: '/ˈstæɡ.nənt/', pos: 'adj', topic: 'Economy & Work', en: 'showing no activity, growth, or progress', vi: 'trì trệ, không tăng trưởng', collocations: ['stagnant economy', 'stagnant wages'], example: 'Stagnant wages combined with inflation erode household purchasing power.', paraphrase: 'sluggish, static' },
+      { id: 'v28', word: 'viable', ipa: '/ˈvaɪ.ə.bəl/', pos: 'adj', topic: 'Economy & Work', en: 'capable of working successfully; feasible', vi: 'khả thi', collocations: ['economically viable', 'viable alternative'], example: 'Solar microgrids are now a viable alternative to fossil-fuel generators.', paraphrase: 'feasible, workable' },
+      { id: 'v29', word: 'entrepreneurship', ipa: '/ˌɒn.trə.prəˈnɜː.ʃɪp/', pos: 'n', topic: 'Economy & Work', en: 'the activity of setting up and running a business', vi: 'tinh thần khởi nghiệp', collocations: ['foster entrepreneurship', 'youth entrepreneurship'], example: 'Universities should foster entrepreneurship through mentorship and seed funding.', paraphrase: 'enterprise creation' },
+
+      // Crime & Law
+      { id: 'v30', word: 'deterrent', ipa: '/dɪˈter.ənt/', pos: 'n', topic: 'Crime & Law', en: 'a thing that discourages someone from doing something', vi: 'biện pháp răn đe', collocations: ['act as a deterrent', 'effective deterrent'], example: 'Strict enforcement of traffic laws often acts as a stronger deterrent than harsher fines alone.', paraphrase: 'disincentive, preventive measure' },
+      { id: 'v31', word: 'rehabilitation', ipa: '/ˌriː.həˌbɪl.ɪˈteɪ.ʃən/', pos: 'n', topic: 'Crime & Law', en: 'restoring someone to normal life through training or therapy', vi: 'cải tạo, tái hòa nhập', collocations: ['offender rehabilitation', 'rehabilitation program'], example: 'Focusing on vocational rehabilitation dramatically lowers reoffending rates.', paraphrase: 'reintegration, reform' },
+      { id: 'v32', word: 'recidivism', ipa: '/rɪˈsɪd.ɪ.vɪ.zəm/', pos: 'n', topic: 'Crime & Law', en: 'the tendency of a convicted criminal to reoffend', vi: 'tỷ lệ tái phạm tội', collocations: ['reduce recidivism', 'high rate of recidivism'], example: 'Education behind bars has consistently been linked to lower rates of recidivism.', paraphrase: 'reoffending' },
+      { id: 'v33', word: 'stringent', ipa: '/ˈstrɪn.dʒənt/', pos: 'adj', topic: 'Crime & Law', en: 'strict, precise, and exacting', vi: 'nghiêm ngặt, chặt chẽ', collocations: ['stringent regulations', 'stringent measures'], example: 'Stringent data-protection regulations are essential in an era of mass surveillance.', paraphrase: 'rigorous, strict' },
+
+      // Media & Culture
+      { id: 'v34', word: 'homogenization', ipa: '/həˌmɒdʒ.ə.naɪˈzeɪ.ʃən/', pos: 'n', topic: 'Media & Culture', en: 'the process of making things uniform or similar', vi: 'sự đồng hóa văn hóa', collocations: ['cultural homogenization', 'risk of homogenization'], example: 'Critics worry that global streaming platforms accelerate cultural homogenization.', paraphrase: 'uniformity, loss of distinctiveness' },
+      { id: 'v35', word: 'sensationalize', ipa: '/senˈseɪ.ʃən.əl.aɪz/', pos: 'v', topic: 'Media & Culture', en: 'present information to provoke shock or excitement at expense of accuracy', vi: 'giật tít, thổi phồng tin tức', collocations: ['sensationalize the news', 'sensationalized coverage'], example: 'Commercial media outlets frequently sensationalize minor controversies to drive clicks.', paraphrase: 'exaggerate, dramatize' },
+      { id: 'v36', word: 'preserves heritage', ipa: '/prɪˈzɜːvz ˈher.ɪ.tɪdʒ/', pos: 'phrase', topic: 'Media & Culture', en: 'protects traditional customs, buildings, and values', vi: 'bảo tồn di sản văn hóa', collocations: ['safeguard cultural heritage', 'intangible heritage'], example: 'Adaptive reuse of historic buildings preserves heritage while serving modern needs.', paraphrase: 'safeguards traditions' },
+
+      // Writing Cohesion & Academic Verbs
+      { id: 'v37', word: 'compelling', ipa: '/kəmˈpel.ɪŋ/', pos: 'adj', topic: 'Writing Cohesion', en: 'evoking interest, attention, or conviction persuasively', vi: 'thuyết phục mạnh mẽ', collocations: ['compelling argument', 'compelling evidence'], example: 'There is compelling evidence that early childhood reading predicts later academic attainment.', paraphrase: 'convincing, persuasive' },
+      { id: 'v38', word: 'underscores', ipa: '/ˌʌn.dəˈskɔːz/', pos: 'v', topic: 'Writing Cohesion', en: 'emphasizes the importance or truth of something', vi: 'nhấn mạnh, làm nổi bật', collocations: ['underscores the need for', 'clearly underscores'], example: 'This trend underscores the urgent need for urban infrastructure reform.', paraphrase: 'highlights, emphasizes' },
+      { id: 'v39', word: 'paradoxically', ipa: '/ˌpær.əˈdɒk.sɪ.kli/', pos: 'adv', topic: 'Writing Cohesion', en: 'in a seemingly absurd or self-contradictory way', vi: 'một cách nghịch lý', collocations: ['paradoxically, however', 'somewhat paradoxically'], example: 'Paradoxically, constant digital connectivity often intensifies feelings of social isolation.', paraphrase: 'ironically, counterintuitively' },
+      { id: 'v40', word: 'exacerbate', ipa: '/ɪɡˈzæs.ə.beɪt/', pos: 'v', topic: 'Writing Cohesion', en: 'make a problem, bad situation, or negative feeling worse', vi: 'làm trầm trọng thêm', collocations: ['exacerbate the issue', 'exacerbate inequality'], example: 'Ignoring preventive maintenance will merely exacerbate congestion in the coming years.', paraphrase: 'worsen, aggravate' },
+      { id: 'v41', word: 'consequently', ipa: '/ˈkɒn.sɪ.kwənt.li/', pos: 'adv', topic: 'Writing Cohesion', en: 'as a result of the preceding situation', vi: 'kết quả là, do đó', collocations: ['and consequently', 'consequently, many'], example: 'Housing supply failed to match demand; consequently, rental prices surged.', paraphrase: 'therefore, as a result' },
+      { id: 'v42', word: 'predominantly', ipa: '/prɪˈdɒm.ɪ.nənt.li/', pos: 'adv', topic: 'Writing Cohesion', en: 'mainly; for the most part', vi: 'chủ yếu là', collocations: ['predominantly driven by', 'predominantly urban'], example: 'The sharp rise in energy consumption was predominantly driven by industrial output.', paraphrase: 'largely, primarily' },
+      { id: 'v43', word: 'substantiate', ipa: '/səbˈstæn.ʃi.eɪt/', pos: 'v', topic: 'Writing Cohesion', en: 'provide evidence to support or prove the truth of', vi: 'chứng minh, củng cố luận điểm', collocations: ['substantiate a claim', 'fail to substantiate'], example: 'Candidates must substantiate their arguments with relevant examples or logical reasoning.', paraphrase: 'validate, corroborate' },
+      { id: 'v44', word: 'nuanced', ipa: '/ˈnjuː.ɑːnst/', pos: 'adj', topic: 'Writing Cohesion', en: 'characterized by subtle shades of meaning or expression', vi: 'tinh tế, đa chiều', collocations: ['nuanced understanding', 'nuanced perspective'], example: 'Band 8.0 essays present a nuanced perspective rather than simplistic generalizations.', paraphrase: 'subtle, balanced' }
+    ].map(c => ({ ...c, word: c.word.trim() }));
+
+    /* ======================== PLACEMENT TEST (15 QUESTIONS) ======================== */
+    const PLACEMENT_QUESTIONS = [
+      // Grammar (5)
+      { id: 'p1', section: 'Grammar', q: 'Had the city invested in metro lines earlier, traffic congestion ______ far less severe today.', options: ['will be', 'would be', 'would have been', 'had been'], ans: 1, exp: 'Câu điều kiện hỗn hợp (Mixed Conditional: loại 3 ở mệnh đề if, kết quả hiện tại ở mệnh đề chính có "today" → would be).' },
+      { id: 'p2', section: 'Grammar', q: 'Not only ______ the program reduce waste, but it also generated substantial revenue.', options: ['did', 'had', 'was', 'does'], ans: 0, exp: 'Cấu trúc đảo ngữ với "Not only" ở đầu câu quá khứ đơn: Not only + did + S + V(nguyên thể).' },
+      { id: 'p3', section: 'Grammar', q: 'The report, ______ findings challenged long-held assumptions, sparked heated debate.', options: ['which', 'that', 'whose', 'whom'], ans: 2, exp: 'Mệnh đề quan hệ sở hữu: "whose findings" = những phát hiện của báo cáo đó.' },
+      { id: 'p4', section: 'Grammar', q: 'Despite ______ numerous warnings, the firm failed to upgrade its security.', options: ['it received', 'receiving', 'of receiving', 'received'], ans: 1, exp: 'Sau "Despite" dùng danh từ hoặc V-ing (không dùng mệnh đề đầy đủ).' },
+      { id: 'p5', section: 'Grammar', q: 'By the time the summit concludes next Friday, delegates ______ three key treaties.', options: ['will sign', 'have signed', 'will have signed', 'signed'], ans: 2, exp: '"By the time + hiện tại đơn" đi kèm tương lai hoàn thành (will have + V3/ed).' },
+      // Vocabulary (5)
+      { id: 'p6', section: 'Vocabulary', q: 'Strict penalties are intended to ______ corporations from dumping toxic waste.', options: ['deter', 'decline', 'deprive', 'diminish'], ans: 0, exp: '"deter someone from doing something" = ngăn chặn / răn đe ai làm gì.' },
+      { id: 'p7', section: 'Vocabulary', q: 'The study reveals a ______ correlation between screen time and disrupted sleep.', options: ['heavy', 'stark', 'loud', 'thick'], ans: 1, exp: 'Collocation chuẩn: "stark correlation / contrast / disparity" (mối tương quan / sự chênh lệch rõ rệt).' },
+      { id: 'p8', section: 'Vocabulary', q: 'To achieve high scores, essays must ______ claims with clear reasoning.', options: ['substantiate', 'subordinate', 'surrender', 'surpass'], ans: 0, exp: '"substantiate claims" = chứng minh, củng cố luận điểm bằng bằng chứng.' },
+      { id: 'p9', section: 'Vocabulary', q: 'Over-exploitation has severely ______ freshwater reserves in arid regions.', options: ['boosted', 'depleted', 'sustained', 'composed'], ans: 1, exp: '"deplete reserves/resources" = làm cạn kiệt nguồn tài nguyên.' },
+      { id: 'p10', section: 'Vocabulary', q: 'Modern transit systems can ______ urban pollution levels significantly.', options: ['exacerbate', 'mitigate', 'induce', 'provoke'], ans: 1, exp: '"mitigate pollution/impact" = giảm thiểu ô nhiễm / tác động xấu.' },
+      // Reading Inference (3)
+      {
+        id: 'p11', section: 'Reading',
+        passage: 'While remote work initially boosted productivity across software teams, longitudinal surveys indicate that spontaneous mentorship—crucial for junior staff—declined sharply after twelve months.',
+        q: 'What can be inferred about remote work from the passage?',
+        options: ['It lowered productivity from day one.', 'Its benefits may come with hidden long-term trade-offs for newer employees.', 'Senior staff left companies in large numbers.', 'Software teams refused to complete surveys.'],
+        ans: 1,
+        exp: 'Đoạn văn nêu lợi ích ngắn hạn (boosted productivity) đối lập với hạn chế dài hạn (spontaneous mentorship for junior staff declined).'
+      },
+      {
+        id: 'p12', section: 'Reading',
+        passage: 'Urban tree canopies do more than provide shade; by lowering peak summer temperatures by up to 4°C, they measurably cut household air-conditioning demand.',
+        q: 'The author mentions air-conditioning demand to illustrate that trees...',
+        options: ['replace all modern appliances.', 'are too expensive for cities to maintain.', 'deliver quantifiable economic and energy benefits.', 'grow faster during hot summers.'],
+        ans: 2,
+        exp: 'Giảm nhu cầu điều hòa là minh chứng cho lợi ích năng lượng/kinh tế đo đếm được.'
+      },
+      {
+        id: 'p13', section: 'Reading',
+        passage: 'Critics contend that standardized tests measure exam technique rather than genuine curiosity, yet proponents argue they remain the fairest comparable benchmark across diverse schools.',
+        q: 'The passage presents standardized testing as...',
+        options: ['universally condemned.', 'a flawless measure of intelligence.', 'a subject of balanced disagreement between critics and supporters.', 'only useful for primary schools.'],
+        ans: 2,
+        exp: 'Hai vế đối lập "Critics contend... yet proponents argue..." thể hiện sự tranh luận hai chiều.'
+      },
+      // Listening Comprehension (2)
+      {
+        id: 'p14', section: 'Listening',
+        audioScript: 'Welcome to the Riverview Museum. Please note that while the main gallery closes at six PM, the special photography exhibition remains open until eight thirty on Thursdays only.',
+        q: 'Until what time is the special photography exhibition open on Thursdays?',
+        options: ['6:00 PM', '7:30 PM', '8:30 PM', '9:00 PM'],
+        ans: 2,
+        exp: 'Audio nhấn mạnh bẫy giờ đóng cửa: gallery chính 6:00 PM, còn triển lãm ảnh đặc biệt mở tới 8:30 PM vào thứ Năm.'
+      },
+      {
+        id: 'p15', section: 'Listening',
+        audioScript: 'Originally we scheduled the workshop for Room 204, but because registration doubled to forty-eight participants, we have relocated to the South Auditorium on the ground floor.',
+        q: 'Why was the workshop moved to a different venue?',
+        options: ['Room 204 had audio problems.', 'Twice as many people registered as expected.', 'The South Auditorium was cheaper.', 'The speaker arrived late.'],
+        ans: 1,
+        exp: '"registration doubled to forty-eight participants" tương ứng "Twice as many people registered".'
+      }
+    ];
+
+    /* ======================== READING PASSAGES (3) ======================== */
+    const READING_PASSAGES = [
+      {
+        id: 'r1',
+        title: 'The Architecture of Spaced Repetition & Memory',
+        level: 'Band 7.5–8.0',
+        mins: 15,
+        paragraphs: [
+          'In the late nineteenth century, German psychologist Hermann Ebbinghaus conducted meticulous experiments on himself to map how rapidly human memory decays. His famous "forgetting curve" revealed that learners lose roughly half of newly memorized information within hours unless they actively revisit it. Crucially, however, Ebbinghaus observed that each successive review flattened the slope of forgetting.',
+          'Building on this insight, cognitive scientists developed spaced repetition—a scheduling technique that presents material just before the brain is predicted to forget it. Rather than cramming all repetitions into a single exhausting evening, learners review a concept after one day, then three days, a week, and eventually months. Neuroimaging studies suggest that these widening intervals trigger stronger synaptic consolidation during sleep.',
+          'Nevertheless, spaced repetition is not a universal panacea. Critics point out that flashcards often isolate vocabulary from rich context, producing learners who can recite definitions instantly yet struggle to deploy words idiomatically in essays or spontaneous conversation. Consequently, leading language educators recommend pairing digital flashcards with extensive reading and deliberate speaking output.'
+        ],
+        questions: [
+          { id: 'r1q1', type: 'tfng', q: 'Ebbinghaus found that the rate of forgetting stayed identical after every review.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'FALSE', exp: 'Đoạn 1: "each successive review flattened the slope of forgetting" (mỗi lần ôn lại làm tốc độ quên chậm lại, không phải giữ nguyên).' },
+          { id: 'r1q2', type: 'tfng', q: 'Spaced repetition attempts to show learners items right before memory fades.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'TRUE', exp: 'Đoạn 2: "presents material just before the brain is predicted to forget it".' },
+          { id: 'r1q3', type: 'tfng', q: 'Ebbinghaus spent more than ten years publishing his findings.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'NOT GIVEN', exp: 'Bài đọc chỉ nói "late nineteenth century", không đề cập ông mất hơn 10 năm xuất bản.' },
+          { id: 'r1q4', type: 'mcq', q: 'Why do critics question relying solely on digital flashcards?', options: ['They require expensive hardware.', 'They separate words from realistic usage contexts.', 'They work only for young children.', 'They prevent sleep consolidation.'], ans: 'They separate words from realistic usage contexts.', exp: 'Đoạn 3: "flashcards often isolate vocabulary from rich context".' },
+          { id: 'r1q5', type: 'fill', q: 'Neuroimaging suggests widening intervals strengthen ______ consolidation during sleep.', ans: 'synaptic', exp: 'Đoạn 2: "trigger stronger synaptic consolidation during sleep".' }
+        ]
+      },
+      {
+        id: 'r2',
+        title: 'Sponge Cities: Rethinking Urban Flood Defense',
+        level: 'Band 7.5–8.0',
+        mins: 15,
+        paragraphs: [
+          'For decades, expanding metropolises responded to heavy rainfall with concrete drainage pipes and ever-higher floodwalls. Yet as extreme downpours intensify alongside climate change, rigid "grey infrastructure" increasingly overflows, causing billions in property damage. Urban planners are therefore pivoting toward the "sponge city" paradigm, which treats stormwater not as a nuisance to expel rapidly, but as a resource to absorb and reuse.',
+          'Core elements include permeable pavements that allow rain to seep directly into soil, rooftop gardens that slow runoff, and restored urban wetlands acting as natural reservoirs. In cities that have trialed these measures, peak surface flooding dropped markedly while groundwater tables stabilized during dry seasons.',
+          'Still, retrofitting dense historic neighborhoods poses formidable financial and logistical hurdles. Replacing impermeable asphalt beneath busy commercial streets requires substantial upfront capital and temporary traffic disruption. Proponents counter that when avoided flood repairs and cooler urban temperatures are factored in, sponge infrastructure pays for itself within two decades.'
+        ],
+        questions: [
+          { id: 'r2q1', type: 'tfng', q: 'Traditional concrete drainage is referred to as "grey infrastructure".', options: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'TRUE', exp: 'Đoạn 1: "concrete drainage pipes... rigid \'grey infrastructure\'"' },
+          { id: 'r2q2', type: 'tfng', q: 'Permeable pavements completely prevent groundwater replenishment.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'FALSE', exp: 'Đoạn 2 nói ngược lại: nước thấm vào đất và "groundwater tables stabilized".' },
+          { id: 'r2q3', type: 'mcq', q: 'What is the main barrier to converting older city centers?', options: ['Lack of public awareness about rainfall', 'High initial costs and disruption during construction', 'Shortage of wetland plants', 'Absence of scientific evidence'], ans: 'High initial costs and disruption during construction', exp: 'Đoạn 3: "substantial upfront capital and temporary traffic disruption".' },
+          { id: 'r2q4', type: 'fill', q: 'According to proponents, sponge infrastructure can recover its cost within two ______.', ans: 'decades', exp: 'Đoạn 3: "pays for itself within two decades".' },
+          { id: 'r2q5', type: 'mcq', q: 'What core mindset shift defines the sponge city approach?', options: ['Viewing stormwater as a resource rather than waste to remove fast', 'Banning cars from commercial districts', 'Building taller floodwalls near rivers', 'Moving populations to rural areas'], ans: 'Viewing stormwater as a resource rather than waste to remove fast', exp: 'Đoạn 1: "treats stormwater not as a nuisance to expel rapidly, but as a resource to absorb and reuse".' }
+        ]
+      },
+      {
+        id: 'r3',
+        title: 'The Quiet Rise of Repair Cafés',
+        level: 'Band 7.0–7.5',
+        mins: 12,
+        paragraphs: [
+          'Every weekend in community halls across Europe and Asia, volunteers gather with soldering irons, sewing machines, and screwdrivers to fix broken toasters, torn coats, and sluggish laptops free of charge. Known as Repair Cafés, these grass-roots workshops emerged partly as a practical response to planned obsolescence—the manufacturing trend of designing products that break quickly or are costly to mend.',
+          'Beyond curbing electronic waste, participants describe unexpected social rewards. Unlike dropping a device at a commercial counter, visitors sit beside skilled technicians, observing diagnostics and picking up practical confidence. Elderly retirees frequently find renewed purpose sharing decades of mechanical expertise with younger neighbors.'
+        ],
+        questions: [
+          { id: 'r3q1', type: 'tfng', q: 'Repair Cafés charge customers market rates for fixing laptops.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'FALSE', exp: 'Đoạn 1 ghi rõ "free of charge" (miễn phí).' },
+          { id: 'r3q2', type: 'mcq', q: 'What does "planned obsolescence" refer to in the passage?', options: ['Recycling old electronics properly', 'Designing goods to fail quickly or be hard to repair', 'Opening cafés inside shopping malls', 'Hiring retired engineers full-time'], ans: 'Designing goods to fail quickly or be hard to repair', exp: 'Định nghĩa ngay sau dấu gạch ngang ở đoạn 1.' },
+          { id: 'r3q3', type: 'fill', q: 'Visitors gain practical ______ by watching technicians diagnose devices.', ans: 'confidence', exp: 'Đoạn 2: "picking up practical confidence".' },
+          { id: 'r3q4', type: 'tfng', q: 'Repair Cafés first began in Tokyo in 1995.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'NOT GIVEN', exp: 'Bài chỉ nói "across Europe and Asia", không nêu nơi và năm khởi nguồn cụ thể.' }
+        ]
+      }
+    ];
+
+    /* ======================== LISTENING TESTS (3 - WEB SPEECH API) ======================== */
+    const LISTENING_TESTS = [
+      {
+        id: 'l1',
+        title: 'Section 1: Joining a Community Cycling Club',
+        section: 'Section 1 · Everyday',
+        script: 'Good morning, thanks for calling the Greenwheel Cycling Club. Let me note down your membership details. Our annual fee for standard members is normally sixty pounds, though students receive a twenty percent discount, making it forty-eight pounds. Group rides depart every Saturday at seven fifteen AM from the East Gate of Central Park, not the Main Entrance, because of roadworks. Please remember that helmets are mandatory, and if you want to join our longer coastal route next Sunday, registration closes on Wednesday evening.',
+        questions: [
+          { id: 'l1q1', type: 'mcq', q: 'How much does a student annual membership cost?', options: ['£40', '£48', '£52', '£60'], ans: '£48', exp: 'Phí chuẩn £60, sinh viên giảm 20% còn £48 ("forty-eight pounds").' },
+          { id: 'l1q2', type: 'fill', q: 'Saturday group rides leave from the ______ Gate of Central Park.', ans: 'East', exp: 'Audio nhắc bẫy: "East Gate... not the Main Entrance".' },
+          { id: 'l1q3', type: 'mcq', q: 'When does registration close for the coastal route?', options: ['Tuesday morning', 'Wednesday evening', 'Friday afternoon', 'Saturday morning'], ans: 'Wednesday evening', exp: '"registration closes on Wednesday evening".' }
+        ]
+      },
+      {
+        id: 'l2',
+        title: 'Section 2: Orientation for Volunteer Library Guides',
+        section: 'Section 2 · Monologue',
+        script: 'Welcome to our volunteer briefing at Harbour City Library. Before starting your shifts, please collect your blue lanyard at the reception desk on level one. The historic map archive has recently moved to the quiet wing on the third floor, directly beside the digital media lab. During busy weekend afternoons, we ask guides to prioritize helping visitors with the self-checkout kiosks, as that reduces queue times dramatically. Lastly, our monthly feedback meeting takes place on the first Monday of each month at five PM in Room B.',
+        questions: [
+          { id: 'l2q1', type: 'fill', q: 'Volunteers should pick up a ______ lanyard at reception.', ans: 'blue', exp: '"collect your blue lanyard at the reception desk".' },
+          { id: 'l2q2', type: 'mcq', q: 'Where is the historic map archive currently located?', options: ['Level one beside reception', 'Second floor near the café', 'Third floor next to the digital media lab', 'Basement storage'], ans: 'Third floor next to the digital media lab', exp: '"third floor, directly beside the digital media lab".' },
+          { id: 'l2q3', type: 'mcq', q: 'What task takes priority on busy weekend afternoons?', options: ['Shelving new novels', 'Assisting visitors at self-checkout kiosks', 'Leading children’s story time', 'Scanning historic maps'], ans: 'Assisting visitors at self-checkout kiosks', exp: '"prioritize helping visitors with the self-checkout kiosks".' }
+        ]
+      },
+      {
+        id: 'l3',
+        title: 'Section 4: Biophilic Design in Modern Workplaces',
+        section: 'Section 4 · Academic Lecture',
+        script: 'Today we examine biophilic design, an architectural philosophy that integrates natural elements such as daylight, timber, and indoor foliage into workplaces. Contrary to early skepticism that plants were merely decorative, controlled field studies conducted across twelve corporate offices recorded a fifteen percent rise in reported well-being and a six percent gain in task productivity. Equally notable, researchers observed a measurable decline in employee absenteeism during winter months. However, experts caution that installing a single potted plant cannot offset poor ventilation or chronic overcrowding; effective biophilic design requires holistic spatial planning.',
+        questions: [
+          { id: 'l3q1', type: 'fill', q: 'Controlled studies reported a ______ percent rise in workplace well-being.', ans: '15', exp: 'Accepts "15" or "fifteen": "fifteen percent rise in reported well-being".' },
+          { id: 'l3q2', type: 'mcq', q: 'Which winter-season trend did researchers notice?', options: ['Higher energy bills', 'Lower employee absenteeism', 'More plant diseases', 'Increased overtime requests'], ans: 'Lower employee absenteeism', exp: '"a measurable decline in employee absenteeism during winter months".' },
+          { id: 'l3q3', type: 'mcq', q: 'What warning do experts give regarding biophilic design?', options: ['Plants are unsafe for offices.', 'Only timber desks increase productivity.', 'Small token gestures cannot compensate for poor overall layout.', 'Daylight makes screens impossible to read.'], ans: 'Small token gestures cannot compensate for poor overall layout.', exp: '"a single potted plant cannot offset poor ventilation or chronic overcrowding".' }
+        ]
+      }
+    ];
+
+    /* ======================== WRITING PROMPTS (TASK 1 & 2) ======================== */
+    const WRITING_PROMPTS = [
+      {
+        id: 'w_t2_1',
+        type: 'Task 2',
+        category: 'Opinion (Agree/Disagree)',
+        minWords: 250,
+        mins: 40,
+        prompt: 'Some people believe that universities should focus solely on preparing students for future employment, while others argue they should promote broader intellectual development. To what extent do you agree or disagree?',
+        outline: [
+          'Introduction: Paraphrase đề + nêu rõ lập trường cân bằng nhưng nghiêng về phát triển toàn diện.',
+          'Body 1: Thừa nhận giá trị của đào tạo hướng nghiệp (employability, practical skills, economic viability).',
+          'Body 2: Khẳng định tư duy phản biện & nền tảng học thuật rộng giúp thích nghi khi công nghệ thay đổi nhanh.',
+          'Conclusion: Tóm gọn quan điểm, kết hợp cả hai là tối ưu nhất.'
+        ],
+        vocab: ['pedagogical', 'holistic development', 'obsolete', 'cognitive flexibility', 'viable', 'underscores'],
+        sample: 'Although equipping graduates with job-ready competencies is undeniably vital in a competitive economy, I strongly contend that universities should prioritize holistic intellectual development over narrow vocational training. Indeed, technical skills evolve rapidly and risk becoming obsolete, whereas critical thinking and analytical adaptability endure throughout a career.'
+      },
+      {
+        id: 'w_t2_2',
+        type: 'Task 2',
+        category: 'Discussion + Opinion',
+        minWords: 250,
+        mins: 40,
+        prompt: 'In many countries, people increasingly rely on private cars despite rising traffic congestion. Some advocate imposing heavy taxes on car ownership, while others believe improving public transport is the better solution. Discuss both views and give your opinion.',
+        outline: [
+          'Introduction: Paraphrase 2 giải pháp + nêu quan điểm ưu tiên nâng cấp giao thông công cộng kết hợp thuế hợp lý.',
+          'Body 1: Phân tích tác dụng răn đe của thuế xe hơi & nhược điểm (ảnh hưởng người thu nhập thấp).',
+          'Body 2: Lợi ích dài hạn của metro/xe buýt (sustainable, alleviate congestion, shrink carbon footprint).',
+          'Conclusion: Khuyến nghị phối hợp chính sách theo lộ trình.'
+        ],
+        vocab: ['mitigate', 'alleviate congestion', 'deterrent', 'carbon footprint', 'viable alternative', 'exacerbate'],
+        sample: 'While punitive vehicle taxes may act as an immediate deterrent in congested urban centers, such measures risk exacerbating inequality unless reliable alternatives exist. Consequently, expanding affordable public transit represents a far more sustainable long-term strategy.'
+      },
+      {
+        id: 'w_t2_3',
+        type: 'Task 2',
+        category: 'Problem & Solution',
+        minWords: 250,
+        mins: 40,
+        prompt: 'Remote working has become widespread, yet many employees report feelings of isolation and blurred work-life boundaries. What are the main causes of this trend, and what solutions can employers and individuals adopt?',
+        outline: [
+          'Introduction: Đặt vấn đề xu hướng làm việc từ xa và 2 hệ lụy.',
+          'Body 1 (Causes): Thiếu giao tiếp tự phát (spontaneous interaction), áp lực phản hồi tin nhắn ngoài giờ.',
+          'Body 2 (Solutions): Quy định "right to disconnect", lịch họp trực tiếp định kỳ, không gian làm việc riêng biệt.',
+          'Conclusion: Nhấn mạnh sự chủ động của cả doanh nghiệp lẫn cá nhân.'
+        ],
+        vocab: ['ubiquitous', 'paradoxically', 'detrimental', 'streamline', 'incentive', 'sedentary'],
+        sample: 'Paradoxically, the same digital tools that afford unprecedented flexibility often blur the boundary between professional obligations and personal rest, leading to chronic burnout.'
+      },
+      {
+        id: 'w_t1_1',
+        type: 'Task 1',
+        category: 'Line Graph',
+        minWords: 150,
+        mins: 20,
+        chartType: 'line',
+        prompt: 'The line graph illustrates the percentage of electricity generated from renewable sources in three countries (Country A, Country B, and Country C) between 2010 and 2025.',
+        outline: [
+          'Introduction: Paraphrase đề (shows the proportion of renewable electricity across three nations from 2010 to 2025).',
+          'Overview: Cả 3 nước đều tăng; Country A dẫn đầu toàn giai đoạn; Country C tăng mạnh nhất ở nửa sau.',
+          'Body 1: So sánh điểm khởi đầu (2010) và xu hướng tới 2018.',
+          'Body 2: Diễn biến 2018–2025 và khoảng cách cuối kỳ.'
+        ],
+        vocab: ['surged', 'outpaced', 'predominantly', 'plateaued', 'markedly', 'respectively'],
+        sample: 'Overall, all three countries experienced a steady upward trajectory in renewable energy adoption, with Country A consistently generating the highest proportion throughout the fifteen-year period.'
+      },
+      {
+        id: 'w_t1_2',
+        type: 'Task 1',
+        category: 'Bar Chart',
+        minWords: 150,
+        mins: 20,
+        chartType: 'bar',
+        prompt: 'The bar chart compares the average weekly hours spent on four study activities (Reading, Listening, Writing, and Speaking) by learners aiming for Band 8.0 across two preparation phases.',
+        outline: [
+          'Introduction: Paraphrase đề ngắn gọn, chính xác đơn vị giờ/tuần.',
+          'Overview: Giai đoạn sau (Tháng 4–5) tổng thời gian cao hơn và dịch chuyển mạnh sang Writing & Speaking.',
+          'Body 1: So sánh Reading & Listening.',
+          'Body 2: So sánh bước nhảy của Writing & Speaking.'
+        ],
+        vocab: ['accounted for', 'doubled', 'marginal rise', 'respectively', 'whereas', 'substantially'],
+        sample: 'Overall, learners allocated noticeably more time to productive skills during the final phase, whereas Reading and Listening remained relatively stable.'
+      }
+    ];
+
+    /* ======================== SPEAKING PROMPTS (PART 1, 2, 3) ======================== */
+    const SPEAKING_PROMPTS = [
+      {
+        id: 's1', part: 'Part 1', topic: 'Study & Daily Routine', prepSec: 0, speakSec: 45,
+        prompt: 'How do you usually organize your daily study schedule, and has this changed recently?',
+        tips: 'Dùng công thức 3 bước: Câu trả lời trực tiếp → Chi tiết/Ví dụ cá nhân → So sánh ngắn quá khứ/hiện tại.',
+        vocab: ['time-block', 'strike a balance', 'stay consistent', 'burn the midnight oil'],
+        sample: 'I’ve recently shifted to time-blocking in the morning because my concentration peaks before noon. Previously, I used to cram late at night, which left me exhausted the next day.'
+      },
+      {
+        id: 's2', part: 'Part 1', topic: 'Technology & Reading', prepSec: 0, speakSec: 45,
+        prompt: 'Do you prefer reading printed books or digital articles on a screen?',
+        tips: 'Tránh trả lời "Yes/No" hoặc "Both". Nêu rõ sở thích kèm 1 lý do chính và 1 ngoại lệ tự nhiên.',
+        vocab: ['tactile feel', 'eye strain', 'on the go', 'digest dense material'],
+        sample: 'When I’m digesting dense academic material, I still prefer printed books since annotating in the margins helps me retain ideas far better. On the go, however, digital articles win hands down for convenience.'
+      },
+      {
+        id: 's3', part: 'Part 2', topic: 'A Skill That Took Time to Master', prepSec: 60, speakSec: 120,
+        prompt: 'Describe a skill you learned that took you a long time to master.\nYou should say:\n• What the skill is\n• How and why you learned it\n• What obstacles you faced\n• And explain how you felt once you mastered it.',
+        tips: 'Phân bổ 2 phút: 20s mở đầu & bối cảnh → 50s quá trình luyện và khó khăn → 30s bước ngoặt → 20s cảm xúc & bài học.',
+        vocab: ['steep learning curve', 'plateau', 'deliberate practice', 'immensely gratifying', 'perseverance'],
+        sample: 'One skill with a particularly steep learning curve for me was public speaking in English. Early on, I constantly hit a plateau because I was translating every phrase mentally before uttering it...'
+      },
+      {
+        id: 's4', part: 'Part 2', topic: 'A Place Where You Focus Best', prepSec: 60, speakSec: 120,
+        prompt: 'Describe a quiet place where you like to study or concentrate.\nYou should say:\n• Where it is located\n• What it looks and feels like\n• What you usually do there\n• And explain why it helps you concentrate.',
+        tips: 'Khai thác giác quan (ánh sáng, âm thanh, không khí) để đẩy điểm Lexical Resource lên Band 8.0.',
+        vocab: ['tucked away', 'ambient noise', 'minimalist aesthetic', 'conducive to', 'uninterrupted'],
+        sample: 'My go-to refuge is a modest independent library tucked away on a side street near my house. Its minimalist aesthetic and gentle ambient noise make it remarkably conducive to deep work...'
+      },
+      {
+        id: 's5', part: 'Part 3', topic: 'Education & AI', prepSec: 0, speakSec: 60,
+        prompt: 'How do you think artificial intelligence will change the way people learn foreign languages over the next decade?',
+        tips: 'Dùng cấu trúc OREO: Opinion → Reason → Example → Opposite view / Nuance (rất ghi điểm Band 8.0).',
+        vocab: ['personalized feedback', 'double-edged sword', 'supplement rather than replace', 'human nuance'],
+        sample: 'I view AI as a double-edged sword for language acquisition. On one hand, it democratizes instant personalized feedback—something once reserved for costly private tutors. On the other, true fluency still demands genuine human nuance and cultural interaction.'
+      },
+      {
+        id: 's6', part: 'Part 3', topic: 'Work-Life Balance', prepSec: 0, speakSec: 60,
+        prompt: 'Why do some people find it harder to switch off from work today compared to previous generations?',
+        tips: 'So sánh trực tiếp "in the past vs. nowadays", dùng hedging ("tend to", "arguably", "largely").',
+        vocab: ['always-on culture', 'blur the boundaries', 'arguably', 'chronic burnout'],
+        sample: 'Arguably, the main culprit is our always-on digital culture. Two decades ago, leaving the office physically meant disconnecting; nowadays, smartphones carry work obligations straight to the dinner table.'
+      }
+    ];
+
+    /* ======================== ACADEMIC & COHESIVE WORD LISTS FOR WRITING ANALYZER ======================== */
+    const COHESIVE_DEVICES = [
+      'however', 'nevertheless', 'nonetheless', 'furthermore', 'moreover', 'in addition',
+      'consequently', 'therefore', 'thus', 'hence', 'as a result', 'for instance',
+      'for example', 'specifically', 'in contrast', 'conversely', 'on the other hand',
+      'meanwhile', 'subsequently', 'overall', 'in conclusion', 'to conclude',
+      'although', 'even though', 'whereas', 'while', 'despite', 'in spite of',
+      'indeed', 'admittedly', 'undeniably', 'paradoxically', 'notably', 'similarly'
+    ];
+
+    const ACADEMIC_WORDS = [
+      'mitigate', 'alleviate', 'exacerbate', 'ubiquitous', 'obsolete', 'viable',
+      'substantiate', 'holistic', 'pedagogical', 'cognitive', 'detrimental', 'compelling',
+      'underscores', 'underscore', 'nuanced', 'disparity', 'inequality', 'sustainable',
+      'biodiversity', 'deplete', 'depleted', 'irreversible', 'deterrent', 'rehabilitation',
+      'recidivism', 'stringent', 'proliferation', 'disruptive', 'streamline', 'sedentary',
+      'longevity', 'affluent', 'lucrative', 'incentive', 'stagnant', 'entrepreneurship',
+      'homogenization', 'sensationalize', 'predominantly', 'consequently', 'paradoxically',
+      'trajectory', 'outpaced', 'plateaued', 'substantially', 'markedly', 'respectively',
+      'proportion', 'allocate', 'allocated', 'prioritize', 'competencies', 'adaptability',
+      'endure', 'curb', 'foster', 'crucial', 'imperative', 'paramount', 'profound',
+      'prevalent', 'comprehensive', 'fundamental', 'significant', 'considerable', 'implement',
+      'facilitate', 'undermine', 'reinforce', 'advocate', 'contend', 'acknowledge', 'perspective'
+    ];
+
+    /* ======================== DEFAULT & PERSISTED STATE ======================== */
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function createDefaultState() {
+      return {
+        profile: {
+          name: 'Học viên',
+          startBand: 5.5,
+          targetBand: 8.0,
+          dailyHours: 3.5,
+          startDate: todayStr(),
+          examDate: ''
+        },
+        activeTab: 'dashboard',
+        completedTasks: {}, // { taskId: 'YYYY-MM-DD' }
+        dayNotes: {},       // { d1: '...' }
+        activityLog: {},    // { 'YYYY-MM-DD': count }
+        placement: null,    // { score, total, estBand, sectionScores, date }
+        vocabProgress: {},  // { cardId: { reps, interval, ease, due, lastRating } }
+        customVocab: [],
+        readingResults: {}, // { r1: { score, total, band, answers, date } }
+        listeningResults: {}, // { l1: { score, total, band, answers, date } }
+        writingDrafts: {},  // { promptId: text }
+        writingHistory: [], // [{ id, promptId, promptTitle, type, words, band, criteria, date, text }]
+        speakingHistory: [], // [{ id, promptId, topic, part, band, criteria, date }]
+        ui: {
+          roadmapPhase: 0,
+          roadmapOnlyPending: false,
+          openWeek: 1,
+          vocabTopic: 'All',
+          practiceTab: 'reading',
+          activeReading: 'r1',
+          activeListening: 'l1',
+          activeWriting: 'w_t2_1',
+          activeSpeaking: 's1',
+          readingFontSize: 'normal',
+          showListeningScript: false
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          profile: { ...def.profile, ...(parsed.profile || {}) },
+          ui: { ...def.ui, ...(parsed.ui || {}) }
+        };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    /* ======================== UTILITIES ======================== */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function roundHalf(n) {
+      return Math.max(0, Math.min(9, Math.round(n * 2) / 2));
+    }
+
+    function showToast(msg, tone = 'info') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = tone === 'success' ? 'tint-success' : tone === 'error' ? 'tint-error' : tone === 'warning' ? 'tint-warning' : 'tint-primary';
+      el.className = `toast-enter soft-card px-3.5 py-2.5 text-xs font-medium flex items-center gap-2 shadow-sm pointer-events-auto`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0 ${cls}" style="background: currentColor;"></span><span>${escapeHtml(msg)}</span>`;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 2600);
+    }
+
+    function speakText(text, rate = 0.95) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt hiện tại không hỗ trợ đọc âm thanh tự động.', 'warning');
+        return false;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v => /en-GB|en-US/i.test(v.lang) && /natural|google|daniel|serena|samantha|karen/i.test(v.name)) || voices.find(v => /^en/i.test(v.lang));
+      if (preferred) u.voice = preferred;
+      window.speechSynthesis.speak(u);
+      return true;
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function calcStreak() {
+      const dates = Object.keys(state.activityLog).filter(k => state.activityLog[k] > 0).sort();
+      if (!dates.length) return 0;
+      const t = todayStr();
+      const yesterdayDate = new Date();
+      yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+      const y = `${yesterdayDate.getFullYear()}-${String(yesterdayDate.getMonth() + 1).padStart(2, '0')}-${String(yesterdayDate.getDate()).padStart(2, '0')}`;
+      if (!state.activityLog[t] && !state.activityLog[y]) return 0;
+      let cursor = state.activityLog[t] ? new Date() : yesterdayDate;
+      let streak = 0;
+      while (true) {
+        const key = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}-${String(cursor.getDate()).padStart(2, '0')}`;
+        if (state.activityLog[key] > 0) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else break;
+      }
+      return streak;
+    }
+
+    function getAllVocab() {
+      return [...DEFAULT_VOCAB, ...(state.customVocab || [])];
+    }
+
+    function getSkillBands() {
+      const base = state.placement ? state.placement.estBand : state.profile.startBand;
+      const rScores = Object.values(state.readingResults).map(x => x.band);
+      const lScores = Object.values(state.listeningResults).map(x => x.band);
+      const wScores = state.writingHistory.slice(0, 5).map(x => x.band);
+      const sScores = state.speakingHistory.slice(0, 5).map(x => x.band);
+      const avg = (arr) => arr.length ? roundHalf(arr.reduce((a, b) => a + b, 0) / arr.length) : roundHalf(base);
+      const listening = avg(lScores);
+      const reading = avg(rScores);
+      const writing = avg(wScores);
+      const speaking = avg(sScores);
+      const overall = roundHalf((listening + reading + writing + speaking) / 4);
+      return { listening, reading, writing, speaking, overall };
+    }
+
+    function getRoadmapProgress() {
+      let totalTasks = 0;
+      let doneTasks = 0;
+      let completedDays = 0;
+      let currentDayObj = ALL_DAYS[0];
+      let foundPending = false;
+      for (const d of ALL_DAYS) {
+        const dTotal = d.tasks.length;
+        const dDone = d.tasks.filter(t => !!state.completedTasks[t.id]).length;
+        totalTasks += dTotal;
+        doneTasks += dDone;
+        if (dDone === dTotal) completedDays++;
+        else if (!foundPending) {
+          currentDayObj = d;
+          foundPending = true;
+        }
+      }
+      const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      return { totalTasks, doneTasks, completedDays, currentDayObj, pct };
+    }
+
+    function toggleTask(taskId) {
+      const t = todayStr();
+      if (state.completedTasks[taskId]) {
+        delete state.completedTasks[taskId];
+        state.activityLog[t] = Math.max(0, (state.activityLog[t] || 1) - 1);
+      } else {
+        state.completedTasks[taskId] = t;
+        state.activityLog[t] = (state.activityLog[t] || 0) + 1;
+        showToast('Đã hoàn thành nhiệm vụ! Tiếp tục giữ vững phong độ.', 'success');
+      }
+      saveState();
+      updateChrome();
+      renderView();
+    }
+
+    function updateChrome() {
+      const bands = getSkillBands();
+      const prog = getRoadmapProgress();
+      const streak = calcStreak();
+      const elTarget = document.getElementById('sidebar-target');
+      const elCurr = document.getElementById('sidebar-current');
+      const elBar = document.getElementById('sidebar-progress-bar');
+      const elDay = document.getElementById('sidebar-day-label');
+      const elStreak = document.getElementById('sidebar-streak-label');
+      const elMobSub = document.getElementById('mobile-subtitle');
+      const elMobBand = document.getElementById('mobile-band-badge');
+      if (elTarget) elTarget.textContent = `Band ${state.profile.targetBand.toFixed(1)}`;
+      if (elCurr) elCurr.textContent = bands.overall.toFixed(1);
+      if (elBar) elBar.style.width = `${prog.pct}%`;
+      if (elDay) elDay.textContent = `Ngày ${prog.currentDayObj.dayNum} / ${TOTAL_DAYS}`;
+      if (elStreak) elStreak.textContent = `${streak} ngày streak`;
+      if (elMobSub) elMobSub.textContent = `IELTS ${state.profile.targetBand.toFixed(1)} · Ngày ${prog.currentDayObj.dayNum}/${TOTAL_DAYS}`;
+      if (elMobBand) elMobBand.textContent = `Band ${bands.overall.toFixed(1)}`;
+    }
+
+    function renderNav() {
+      const dNav = document.getElementById('desktop-nav');
+      const mNav = document.getElementById('mobile-nav');
+      dNav.innerHTML = NAV_ITEMS.map(item => `
+        <button type="button" data-tab="${item.id}" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-left w-full ${state.activeTab === item.id ? 'active' : 'text-[var(--foreground)]'}">
+          ${ICONS[item.icon]}
+          <span class="truncate">${item.label}</span>
+        </button>
+      `).join('');
+      mNav.innerHTML = NAV_ITEMS.map(item => `
+        <button type="button" data-tab="${item.id}" class="nav-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 ${state.activeTab === item.id ? 'active' : 'text-[var(--foreground)] subtle-surface'}">
+          ${ICONS[item.icon]}
+          <span>${item.short}</span>
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+    }
+
+    function switchTab(tabId) {
+      stopSpeech();
+      state.activeTab = tabId;
+      saveState();
+      renderNav();
+      updateChrome();
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ======================== CHARTS (PURE SVG, SEMANTIC TOKENS) ======================== */
+    function renderSkillBarSVG(bands) {
+      const skills = [
+        { key: 'Listening', val: bands.listening, color: 'var(--chart-1)' },
+        { key: 'Reading', val: bands.reading, color: 'var(--chart-2)' },
+        { key: 'Writing', val: bands.writing, color: 'var(--chart-3)' },
+        { key: 'Speaking', val: bands.speaking, color: 'var(--chart-4)' }
+      ];
+      const target = state.profile.targetBand;
+      const targetPct = Math.min(100, (target / 9) * 100);
+      return `
+        <div class="space-y-3">
+          ${skills.map(s => {
+            const pct = Math.min(100, (s.val / 9) * 100);
+            return `
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-medium">${s.key}</span>
+                  <span class="tabular text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${s.val.toFixed(1)}</strong> / ${target.toFixed(1)}</span>
+                </div>
+                <div class="relative h-2.5 rounded-full subtle-surface overflow-visible">
+                  <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background:${s.color};"></div>
+                  <div title="Mục tiêu ${target.toFixed(1)}" class="absolute -top-1 -bottom-1 w-0.5 rounded" style="left:${targetPct}%; background:var(--foreground); opacity:0.45;"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+          <div class="text-xs text-[var(--muted-foreground)] pt-1">Vạch dọc biểu thị mục tiêu Band ${target.toFixed(1)}.</div>
+        </div>
+      `;
+    }
+
+    function renderTrajectorySVG(bands, prog) {
+      const W = 520, H = 190, padL = 34, padR = 16, padT = 16, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const startB = Math.min(state.placement ? state.placement.estBand : state.profile.startBand, 7.5);
+      const endB = state.profile.targetBand;
+      const minY = 4, maxY = 9;
+      const xAt = (wk) => padL + (wk / 20) * plotW;
+      const yAt = (b) => padT + ((maxY - Math.max(minY, Math.min(maxY, b))) / (maxY - minY)) * plotH;
+
+      const plannedPts = [0, 4, 8, 12, 16, 20].map(wk => {
+        const b = startB + ((endB - startB) * (wk / 20));
+        return `${xAt(wk).toFixed(1)},${yAt(b).toFixed(1)}`;
+      }).join(' ');
+
+      const currWeek = Math.min(20, Math.max(0, Math.floor(prog.completedDays / 7)));
+      const actualPts = `${xAt(0).toFixed(1)},${yAt(startB).toFixed(1)} ${xAt(currWeek).toFixed(1)},${yAt(bands.overall).toFixed(1)}`;
+
+      const gridY = [4, 5, 6, 7, 8, 9].map(g => `
+        <line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${g === 8 ? 'none' : '3 3'}" opacity="${g === 8 ? '0.9' : '0.6'}" />
+        <text x="${padL - 8}" y="${yAt(g) + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${g}</text>
+      `).join('');
+
+      const xLabels = [0, 4, 8, 12, 16, 20].map(wk => `
+        <text x="${xAt(wk)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${wk === 0 ? 'BĐ' : 'T' + wk}</text>
+      `).join('');
+
+      return `
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[300px] h-auto block" role="img" aria-label="Biểu đồ lộ trình tăng band 5 tháng">
+            ${gridY}
+            ${xLabels}
+            <polyline fill="none" stroke="var(--muted-foreground)" stroke-width="2" stroke-dasharray="5 5" opacity="0.7" points="${plannedPts}" />
+            <polyline fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${actualPts}" />
+            <circle cx="${xAt(0)}" cy="${yAt(startB)}" r="4" fill="var(--primary)" />
+            <circle cx="${xAt(currWeek)}" cy="${yAt(bands.overall)}" r="5" fill="var(--primary)" stroke="var(--card)" stroke-width="2" />
+            <circle cx="${xAt(20)}" cy="${yAt(endB)}" r="4" fill="var(--success)" />
+          </svg>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)] mt-2">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 inline-block" style="background:var(--primary);"></span>Thực tế hiện tại (${bands.overall.toFixed(1)})</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 inline-block border-t-2 border-dashed" style="border-color:var(--muted-foreground);"></span>Đường mục tiêu (20 tuần → ${endB.toFixed(1)})</span>
+        </div>
+      `;
+    }
+
+    function renderWritingTask1Chart(type) {
+      if (type === 'line') {
+        const W = 500, H = 210, pL = 38, pR = 20, pT = 18, pB = 30;
+        const x = (i) => pL + (i / 3) * (W - pL - pR);
+        const y = (v) => pT + ((70 - v) / 70) * (H - pT - pB);
+        const a = [32, 41, 53, 62];
+        const b = [24, 29, 36, 44];
+        const c = [10, 14, 34, 52];
+        const yrs = ['2010', '2015', '2020', '2025'];
+        const poly = (arr) => arr.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+        return `
+          <div class="subtle-surface rounded-xl p-3">
+            <div class="text-xs font-semibold mb-2">Tỷ trọng điện năng tái tạo (%) — 2010 đến 2025</div>
+            <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
+              ${[0, 20, 40, 60].map(g => `<line x1="${pL}" y1="${y(g)}" x2="${W-pR}" y2="${y(g)}" stroke="var(--border)" stroke-dasharray="3 3"/><text x="${pL-6}" y="${y(g)+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${g}%</text>`).join('')}
+              ${yrs.map((yr, i) => `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${yr}</text>`).join('')}
+              <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.5" points="${poly(a)}"/>
+              <polyline fill="none" stroke="var(--chart-2)" stroke-width="2.5" points="${poly(b)}"/>
+              <polyline fill="none" stroke="var(--chart-3)" stroke-width="2.5" points="${poly(c)}"/>
+              ${a.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--chart-1)"/>`).join('')}
+              ${b.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--chart-2)"/>`).join('')}
+              ${c.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--chart-3)"/>`).join('')}
+            </svg>
+            <div class="flex flex-wrap gap-4 text-xs mt-1 text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-1)"></span>Country A (32→62%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-2)"></span>Country B (24→44%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-3)"></span>Country C (10→52%)</span>
+            </div>
+          </div>
+        `;
+      }
+      // Bar chart
+      const data = [
+        { k: 'Reading', p1: 5.5, p2: 6.0 },
+        { k: 'Listening', p1: 5.0, p2: 5.5 },
+        { k: 'Writing', p1: 3.0, p2: 7.5 },
+        { k: 'Speaking', p1: 2.5, p2: 6.0 }
+      ];
+      return `
+        <div class="subtle-surface rounded-xl p-3">
+          <div class="text-xs font-semibold mb-2">Số giờ học trung bình/tuần giữa 2 giai đoạn</div>
+          <svg viewBox="0 0 480 200" class="w-full h-auto block">
+            ${[0, 2, 4, 6, 8].map(g => {
+              const yy = 165 - (g / 8) * 140;
+              return `<line x1="34" y1="${yy}" x2="464" y2="${yy}" stroke="var(--border)" stroke-dasharray="3 3"/><text x="28" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${g}h</text>`;
+            }).join('')}
+            ${data.map((d, i) => {
+              const gx = 62 + i * 102;
+              const h1 = (d.p1 / 8) * 140, h2 = (d.p2 / 8) * 140;
+              return `
+                <rect x="${gx}" y="${165-h1}" width="26" height="${h1}" rx="4" fill="var(--chart-1)"/>
+                <rect x="${gx+32}" y="${165-h2}" width="26" height="${h2}" rx="4" fill="var(--chart-2)"/>
+                <text x="${gx+29}" y="185" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${d.k}</text>
+              `;
+            }).join('')}
+          </svg>
+          <div class="flex flex-wrap gap-4 text-xs mt-1 text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--chart-1)"></span>Tháng 1–2</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--chart-2)"></span>Tháng 4–5</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ======================== VIEW 1: DASHBOARD ======================== */
+    function renderDashboard() {
+      const bands = getSkillBands();
+      const prog = getRoadmapProgress();
+      const streak = calcStreak();
+      const dueVocab = getDueVocabCount();
+      const currDay = prog.currentDayObj;
+      const phaseObj = PHASES.find(p => p.id === currDay.phase) || PHASES[0];
+
+      // 35-day compact activity grid
+      const cells = [];
+      for (let i = 34; i >= 0; i--) {
+        const dt = new Date();
+        dt.setDate(dt.getDate() - i);
+        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        const c = state.activityLog[key] || 0;
+        const opacity = c === 0 ? '0.12' : c === 1 ? '0.45' : c === 2 ? '0.7' : '1';
+        const bg = c === 0 ? 'var(--foreground)' : 'var(--primary)';
+        cells.push(`<div title="${key}: ${c} nhiệm vụ" class="w-full aspect-square rounded-sm" style="background:${bg}; opacity:${opacity};"></div>`);
+      }
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Xin chào, ${escapeHtml(state.profile.name)}</h1>
+              <p class="text-sm text-[var(--muted-foreground)] mt-1">${phaseObj.months}: ${phaseObj.title} · Mục tiêu ${state.profile.dailyHours} giờ/ngày</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${!state.placement ? `<button type="button" onclick="switchTab('placement')" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold inline-flex items-center gap-2">Làm test đầu vào ${ICONS.arrowRight}</button>` : ''}
+              <button type="button" onclick="switchTab('roadmap')" class="btn-secondary px-4 py-2 rounded-xl text-sm font-medium">Xem trọn lộ trình</button>
+            </div>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="soft-card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">Band ước lượng</div>
+              <div class="text-2xl font-bold tabular mt-1">${bands.overall.toFixed(1)} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ ${state.profile.targetBand.toFixed(1)}</span></div>
+              <div class="text-xs mt-1 font-medium" style="color:var(--primary);">${state.placement ? 'Đã đo đầu vào' : 'Chưa test đầu vào'}</div>
+            </div>
+            <div class="soft-card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">Tiến độ lộ trình</div>
+              <div class="text-2xl font-bold tabular mt-1">${prog.pct}%</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1 tabular">Ngày ${currDay.dayNum} / ${TOTAL_DAYS} (${prog.doneTasks}/${prog.totalTasks} việc)</div>
+            </div>
+            <div class="soft-card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">Chuỗi học liên tiếp</div>
+              <div class="text-2xl font-bold tabular mt-1 inline-flex items-center gap-1.5">${streak} <span style="color:var(--warning);">${ICONS.flame}</span></div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">Mỗi ngày giữ nhịp đều</div>
+            </div>
+            <div class="soft-card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">Từ vựng cần ôn</div>
+              <div class="text-2xl font-bold tabular mt-1">${dueVocab}</div>
+              <button type="button" onclick="switchTab('vocab')" class="text-xs font-medium mt-1 hover:underline" style="color:var(--link);">Mở flashcard SRS →</button>
+            </div>
+          </div>
+
+          <!-- Today's Mission + Skills -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <section class="soft-card p-5 lg:col-span-2 flex flex-col gap-4">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full tint-primary">Nhiệm vụ hôm nay · Ngày ${currDay.dayNum}</span>
+                  <h2 class="text-lg font-bold mt-2">${escapeHtml(currDay.title)}</h2>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Tuần ${currDay.week}: ${escapeHtml(currDay.weekTopic)}</p>
+                </div>
+                <span class="text-xs text-[var(--muted-foreground)] inline-flex items-center gap-1 tabular">${ICONS.clock} ${currDay.tasks.reduce((a, b) => a + b.mins, 0)} phút</span>
+              </div>
+              <div class="space-y-2">
+                ${currDay.tasks.map(t => {
+                  const done = !!state.completedTasks[t.id];
+                  return `
+                    <div class="flex items-start gap-3 p-3 rounded-xl border border-[var(--border)] transition-colors ${done ? 'opacity-65 subtle-surface' : 'bg-[var(--background)]'}">
+                      <button type="button" onclick="toggleTask('${t.id}')" aria-label="Đánh dấu hoàn thành" class="w-5 h-5 mt-0.5 rounded-md border flex items-center justify-center shrink-0 transition-colors" style="${done ? 'background:var(--success); border-color:var(--success); color:var(--primary-foreground);' : 'border-color:var(--border);'}">
+                        ${done ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                      </button>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-sm font-medium ${done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(t.text)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${t.mins} phút · ${t.skill.toUpperCase()}</div>
+                      </div>
+                      <button type="button" onclick="switchTab('${t.link}')" class="btn-secondary text-xs font-medium px-2.5 py-1 rounded-lg shrink-0">Học ngay</button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+
+            <section class="soft-card p-5 flex flex-col justify-between gap-4">
+              <div>
+                <h2 class="text-base font-bold">Năng lực 4 kỹ năng</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5 mb-4">Cập nhật tự động từ bài làm của bạn</p>
+                ${renderSkillBarSVG(bands)}
+              </div>
+              <div class="pt-3 border-t border-[var(--border)]">
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="font-medium">Hoạt động 35 ngày qua</span>
+                  <span class="text-[var(--muted-foreground)] tabular">${Object.values(state.activityLog).reduce((a, b) => a + b, 0)} việc</span>
+                </div>
+                <div class="grid grid-cols-7 gap-1.5 max-w-[240px]">${cells.join('')}</div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Trajectory + Quick Labs -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <section class="soft-card p-5 lg:col-span-2">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 class="text-base font-bold">Đường cong mục tiêu 20 tuần</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Lộ trình thực tế từ Band ${(state.placement ? state.placement.estBand : state.profile.startBand).toFixed(1)} → ${state.profile.targetBand.toFixed(1)}</p>
+                </div>
+              </div>
+              ${renderTrajectorySVG(bands, prog)}
+            </section>
+
+            <section class="soft-card p-5 space-y-3">
+              <h2 class="text-base font-bold">Phòng luyện nhanh</h2>
+              <button type="button" onclick="switchTab('vocab')" class="w-full text-left p-3 rounded-xl border border-[var(--border)] hover:opacity-90 subtle-surface flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-semibold">Từ vựng SRS 8.0</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${getAllVocab().length} thẻ · thuật toán SM-2</div>
+                </div>
+                ${ICONS.arrowRight}
+              </button>
+              <button type="button" onclick="switchTab('practice')" class="w-full text-left p-3 rounded-xl border border-[var(--border)] hover:opacity-90 subtle-surface flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-semibold">Reading &amp; Listening</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">6 bài luyện có giải thích &amp; audio</div>
+                </div>
+                ${ICONS.arrowRight}
+              </button>
+              <button type="button" onclick="switchTab('writing')" class="w-full text-left p-3 rounded-xl border border-[var(--border)] hover:opacity-90 subtle-surface flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-semibold">Writing Studio</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Đếm từ, biểu đồ Task 1 &amp; chấm tiêu chí</div>
+                </div>
+                ${ICONS.arrowRight}
+              </button>
+              <button type="button" onclick="switchTab('speaking')" class="w-full text-left p-3 rounded-xl border border-[var(--border)] hover:opacity-90 subtle-surface flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-semibold">Speaking Lab</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Part 1–3, timer &amp; ghi âm trực tiếp</div>
+                </div>
+                ${ICONS.arrowRight}
+              </button>
+            </section>
+          </div>
+
+          <div class="rounded-xl p-3.5 text-xs text-[var(--muted-foreground)] border border-[var(--border)] subtle-surface">
+            <strong class="text-[var(--foreground)]">Lưu ý lộ trình thực tế:</strong> Đạt Band 8.0 trong 5 tháng khả thi nhất khi đầu vào từ khoảng 6.0–6.5+ và duy trì đều đặn 3–4.5 giờ/ngày kèm phản hồi chất lượng. Nếu mới bắt đầu từ 4.5–5.5, bạn vẫn có thể theo khung 20 tuần này nhưng nên nhân đôi thời gian ở Tháng 1–2 để chắc nền.
+          </div>
+        </div>
+      `;
+    }
+
+    /* ======================== VIEW 2: 5-MONTH ROADMAP ======================== */
+    function renderRoadmap() {
+      const activePhase = state.ui.roadmapPhase || 0;
+      const onlyPending = !!state.ui.roadmapOnlyPending;
+      const weeksFiltered = ROADMAP_WEEKS.filter(w => activePhase === 0 || w.phase === activePhase);
+      const prog = getRoadmapProgress();
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-bold tracking-tight">Lộ trình 5 tháng (150 ngày)</h1>
+              <p class="text-sm text-[var(--muted-foreground)] mt-1">Đã hoàn thành <strong class="text-[var(--foreground)] tabular">${prog.doneTasks}/${prog.totalTasks}</strong> nhiệm vụ (${prog.pct}%) · ${prog.completedDays} ngày trọn vẹn</p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
+              <input id="toggle-pending" type="checkbox" ${onlyPending ? 'checked' : ''} class="accent-[var(--primary)] w-4 h-4 rounded" />
+              Chỉ xem ngày chưa xong
+            </label>
+          </div>
+
+          <!-- 5 Phase Overview Cards -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" onclick="setRoadmapPhase(0)" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 border border-[var(--border)] ${activePhase === 0 ? 'btn-primary border-transparent' : 'btn-secondary'}">Tất cả 5 tháng</button>
+            ${PHASES.map(p => `
+              <button type="button" onclick="setRoadmapPhase(${p.id})" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 border border-[var(--border)] ${activePhase === p.id ? 'btn-primary border-transparent' : 'btn-secondary'}">${p.months} · Band ${p.targetBand.toFixed(1)}</button>
+            `).join('')}
+          </div>
+
+          ${activePhase !== 0 ? (() => {
+            const p = PHASES.find(x => x.id === activePhase);
+            return `<div class="soft-card p-4 text-sm"><strong class="font-semibold">${p.months}: ${p.title}</strong> — <span class="text-[var(--muted-foreground)]">${p.summary}</span></div>`;
+          })() : ''}
+
+          <!-- Weeks Accordion -->
+          <div class="space-y-3">
+            ${weeksFiltered.map(w => {
+              const allWTasks = w.days.flatMap(d => d.tasks);
+              const doneWTasks = allWTasks.filter(t => !!state.completedTasks[t.id]).length;
+              const wpct = allWTasks.length ? Math.round((doneWTasks / allWTasks.length) * 100) : 0;
+              const isOpen = state.ui.openWeek === w.week;
+              const visibleDays = onlyPending ? w.days.filter(d => d.tasks.some(t => !state.completedTasks[t.id])) : w.days;
+              if (onlyPending && !visibleDays.length) return '';
+              return `
+                <div class="soft-card overflow-hidden">
+                  <button type="button" onclick="toggleWeek(${w.week})" class="w-full p-4 flex items-center justify-between gap-3 text-left hover:opacity-95">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-md tint-primary">${w.week <= 20 ? `Tuần ${w.week}` : 'Nước rút'}</span>
+                        <span class="text-xs text-[var(--muted-foreground)]">Tháng ${w.phase}</span>
+                        ${wpct === 100 ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-md tint-success">Hoàn tất</span>` : ''}
+                      </div>
+                      <div class="font-semibold text-sm sm:text-base mt-1 truncate">${escapeHtml(w.topic)}</div>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                      <div class="hidden sm:block w-24 h-2 rounded-full subtle-surface overflow-hidden">
+                        <div class="h-full rounded-full" style="width:${wpct}%; background:${wpct===100?'var(--success)':'var(--primary)'};"></div>
+                      </div>
+                      <span class="text-xs font-semibold tabular w-9 text-right">${wpct}%</span>
+                      <span class="transition-transform ${isOpen ? 'rotate-180' : ''}">${ICONS.chevronDown}</span>
+                    </div>
+                  </button>
+                  ${isOpen ? `
+                    <div class="border-t border-[var(--border)] p-4 space-y-3 bg-[var(--background)]">
+                      ${visibleDays.map(d => {
+                        const dDone = d.tasks.filter(t => !!state.completedTasks[t.id]).length;
+                        const dNote = state.dayNotes[d.id] || '';
+                        return `
+                          <div class="soft-card p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                              <div class="text-sm font-semibold">Ngày ${d.dayNum}: ${escapeHtml(d.title)}</div>
+                              <span class="text-xs font-medium tabular ${dDone === d.tasks.length ? 'tint-success px-2 py-0.5 rounded-full' : 'text-[var(--muted-foreground)]'}">${dDone}/${d.tasks.length}</span>
+                            </div>
+                            <div class="space-y-1.5">
+                              ${d.tasks.map(t => {
+                                const done = !!state.completedTasks[t.id];
+                                return `
+                                  <div class="flex items-start gap-2.5 text-xs sm:text-sm">
+                                    <button type="button" onclick="toggleTask('${t.id}')" class="w-4 h-4 mt-0.5 rounded border flex items-center justify-center shrink-0" style="${done ? 'background:var(--success); border-color:var(--success); color:var(--primary-foreground);' : 'border-color:var(--border);'}">
+                                      ${done ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                                    </button>
+                                    <span class="flex-1 min-w-0 ${done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(t.text)} <span class="text-xs text-[var(--muted-foreground)]">(${t.mins}p)</span></span>
+                                    <button type="button" onclick="switchTab('${t.link}')" class="text-xs font-medium shrink-0 hover:underline" style="color:var(--link);">Mở</button>
+                                  </div>
+                                `;
+                              }).join('')}
+                            </div>
+                            <input type="text" data-daynote="${d.id}" value="${escapeHtml(dNote)}" placeholder="Ghi chú nhanh / error log ngày ${d.dayNum}..." class="input-field w-full px-3 py-1.5 text-xs" />
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setRoadmapPhase(p) {
+      state.ui.roadmapPhase = p;
+      if (p > 0) state.ui.openWeek = (p - 1) * 4 + 1;
+      saveState();
+      renderView();
+    }
+    function toggleWeek(wk) {
+      state.ui.openWeek = state.ui.openWeek === wk ? 0 : wk;
+      saveState();
+      renderView();
+    }
+
+    /* ======================== VIEW 3: PLACEMENT TEST ======================== */
+    let placementDraftAnswers = {};
+    function renderPlacement() {
+      const done = state.placement;
+      return `
+        <div class="space-y-5 max-w-3xl">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Kiểm tra đầu vào (15 câu)</h1>
+            <p class="text-sm text-[var(--muted-foreground)] mt-1">Đánh giá nhanh Grammar, Vocabulary, Reading &amp; Listening để ước lượng band xuất phát và cá nhân hóa lộ trình.</p>
+          </div>
+
+          ${done ? `
+            <div class="soft-card p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full tint-success">Kết quả gần nhất (${escapeHtml(done.date)})</span>
+                  <h2 class="text-xl font-bold mt-2">Band ước lượng: ${done.estBand.toFixed(1)} <span class="text-sm font-normal text-[var(--muted-foreground)]">(${done.score}/${done.total} câu đúng)</span></h2>
+                </div>
+                <button type="button" onclick="retakePlacement()" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">Làm lại bài test</button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${Object.entries(done.sectionScores).map(([sec, val]) => `
+                  <div class="subtle-surface rounded-xl p-3 text-center">
+                    <div class="text-xs text-[var(--muted-foreground)]">${sec}</div>
+                    <div class="text-lg font-bold tabular mt-0.5">${val.ok}/${val.total}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${done.recommendation}</p>
+            </div>
+          ` : ''}
+
+          <div class="space-y-3">
+            ${PLACEMENT_QUESTIONS.map((item, idx) => {
+              const selected = placementDraftAnswers[item.id];
+              const submitted = !!done && placementDraftAnswers.__showReview;
+              const isRight = selected === item.ans;
+              return `
+                <div class="soft-card p-4 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-md subtle-surface">Câu ${idx + 1} · ${item.section}</span>
+                    ${item.audioScript ? `<button type="button" onclick="speakPlacementAudio('${item.id}')" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">${ICONS.volume} Nghe audio</button>` : ''}
+                  </div>
+                  ${item.passage ? `<div class="subtle-surface rounded-lg p-3 text-xs sm:text-sm italic text-[var(--foreground)]">${escapeHtml(item.passage)}</div>` : ''}
+                  ${item.audioScript ? `<div class="text-xs text-[var(--muted-foreground)]">Bấm "Nghe audio" (Web Speech API). Nếu trình duyệt không có tiếng, bấm <button type="button" onclick="document.getElementById('ps-${item.id}').classList.toggle('hidden')" class="underline" style="color:var(--link);">hiện transcript</button>.<div id="ps-${item.id}" class="hidden mt-1.5 p-2 rounded border border-[var(--border)] italic">${escapeHtml(item.audioScript)}</div></div>` : ''}
+                  <div class="text-sm font-medium">${escapeHtml(item.q)}</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${item.options.map((opt, oi) => {
+                      const active = selected === oi;
+                      let extra = active ? 'border-[var(--primary)] tint-primary font-semibold' : 'border-[var(--border)]';
+                      if (submitted) {
+                        if (oi === item.ans) extra = 'border-[var(--success)] tint-success font-semibold';
+                        else if (active && !isRight) extra = 'border-[var(--error)] tint-error';
+                      }
+                      return `<button type="button" onclick="selectPlacement('${item.id}', ${oi})" class="text-left text-xs sm:text-sm px-3 py-2 rounded-xl border transition-colors ${extra}">${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}</button>`;
+                    }).join('')}
+                  </div>
+                  ${submitted ? `<div class="text-xs p-2.5 rounded-lg ${isRight ? 'tint-success' : 'tint-error'}">${isRight ? 'Chính xác!' : 'Chưa đúng.'} ${escapeHtml(item.exp)}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="submitPlacement()" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold">Nộp bài &amp; ước lượng Band</button>
+            <span class="text-xs text-[var(--muted-foreground)]">Đã chọn ${Object.keys(placementDraftAnswers).filter(k => k.startsWith('p')).length} / ${PLACEMENT_QUESTIONS.length} câu</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function speakPlacementAudio(id) {
+      const q = PLACEMENT_QUESTIONS.find(x => x.id === id);
+      if (q && q.audioScript) speakText(q.audioScript, 0.92);
+    }
+    function selectPlacement(id, oi) {
+      placementDraftAnswers[id] = oi;
+      renderView();
+    }
+    function retakePlacement() {
+      placementDraftAnswers = {};
+      state.placement = null;
+      saveState();
+      updateChrome();
+      renderView();
+    }
+    function submitPlacement() {
+      let score = 0;
+      const sectionScores = {};
+      PLACEMENT_QUESTIONS.forEach(item => {
+        if (!sectionScores[item.section]) sectionScores[item.section] = { ok: 0, total: 0 };
+        sectionScores[item.section].total++;
+        if (placementDraftAnswers[item.id] === item.ans) {
+          score++;
+          sectionScores[item.section].ok++;
+        }
+      });
+      const ratio = score / PLACEMENT_QUESTIONS.length;
+      const estBand = ratio >= 0.93 ? 8.0 : ratio >= 0.8 ? 7.0 : ratio >= 0.67 ? 6.5 : ratio >= 0.53 ? 6.0 : ratio >= 0.4 ? 5.5 : ratio >= 0.27 ? 5.0 : 4.5;
+      const weakest = Object.entries(sectionScores).sort((a, b) => (a[1].ok / a[1].total) - (b[1].ok / b[1].total))[0][0];
+      const rec = estBand >= 6.5
+        ? `Nền tảng khá vững! Với ${state.profile.dailyHours}h/ngày, bạn có thể bám sát tốc độ chuẩn 20 tuần để chạm 8.0. Nên ưu tiên gia cố thêm kỹ năng ${weakest}.`
+        : `Nên tập trung chắc nền ở Tháng 1–2 và đặc biệt củng cố ${weakest}. Hệ thống đã tự cập nhật điểm xuất phát của bạn trên Dashboard.`;
+      state.placement = { score, total: PLACEMENT_QUESTIONS.length, estBand, sectionScores, recommendation: rec, date: todayStr() };
+      state.profile.startBand = estBand;
+      placementDraftAnswers.__showReview = true;
+      state.activityLog[todayStr()] = (state.activityLog[todayStr()] || 0) + 1;
+      saveState();
+      updateChrome();
+      showToast(`Đã chấm xong! Band ước lượng: ${estBand.toFixed(1)}`, 'success');
+      renderView();
+    }
+
+    /* ======================== VIEW 4: VOCABULARY SRS (SM-2) ======================== */
+    let currentCardFlipped = false;
+    function getDueVocabCount() {
+      const now = Date.now();
+      return getAllVocab().filter(c => {
+        const p = state.vocabProgress[c.id];
+        return !p || p.due <= now;
+      }).length;
+    }
+
+    function renderVocab() {
+      const all = getAllVocab();
+      const topics = ['All', ...Array.from(new Set(all.map(c => c.topic)))];
+      const selectedTopic = state.ui.vocabTopic || 'All';
+      const pool = selectedTopic === 'All' ? all : all.filter(c => c.topic === selectedTopic);
+      const now = Date.now();
+      const dueCards = pool.filter(c => !state.vocabProgress[c.id] || state.vocabProgress[c.id].due <= now);
+      const mastered = all.filter(c => state.vocabProgress[c.id] && state.vocabProgress[c.id].interval >= 7).length;
+      const activeCard = dueCards[0] || pool[0] || null;
+
+      return `
+        <div class="space-y-5 max-w-4xl">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-bold tracking-tight">Từ vựng SRS (Band 7.5–8.5)</h1>
+              <p class="text-sm text-[var(--muted-foreground)] mt-1">Thuật toán lặp lại ngắt quãng SM-2 · ${dueCards.length} thẻ cần ôn · ${mastered}/${all.length} từ đã nhớ sâu</p>
+            </div>
+            <button type="button" onclick="document.getElementById('add-vocab-panel').classList.toggle('hidden')" class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0">+ Thêm thẻ của bạn</button>
+          </div>
+
+          <!-- Custom Vocab Add Panel -->
+          <div id="add-vocab-panel" class="hidden soft-card p-4 space-y-3">
+            <div class="text-sm font-semibold">Thêm từ vựng cá nhân</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="nv-word" type="text" placeholder="Từ / Collocation (vd: paradigm shift)" class="input-field px-3 py-2 text-sm" />
+              <input id="nv-vi" type="text" placeholder="Nghĩa tiếng Việt" class="input-field px-3 py-2 text-sm" />
+              <input id="nv-en" type="text" placeholder="Định nghĩa ngắn (English)" class="input-field px-3 py-2 text-sm" />
+              <select id="nv-topic" class="input-field px-3 py-2 text-sm">
+                ${topics.filter(t => t !== 'All').map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')}
+              </select>
+            </div>
+            <input id="nv-ex" type="text" placeholder="Câu ví dụ IELTS (tùy chọn)" class="input-field w-full px-3 py-2 text-sm" />
+            <div class="flex gap-2">
+              <button type="button" onclick="addCustomVocab()" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">Lưu thẻ</button>
+              <button type="button" onclick="document.getElementById('add-vocab-panel').classList.add('hidden')" class="btn-secondary px-4 py-1.5 rounded-lg text-xs font-medium">Đóng</button>
+            </div>
+          </div>
+
+          <!-- Topic Filter -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${topics.map(t => `
+              <button type="button" onclick="setVocabTopic('${escapeHtml(t)}')" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 border border-[var(--border)] ${selectedTopic === t ? 'btn-primary border-transparent' : 'btn-secondary'}">${t === 'All' ? `Tất cả (${all.length})` : escapeHtml(t)}</button>
+            `).join('')}
+          </div>
+
+          ${activeCard ? `
+            <div class="soft-card p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                <span class="px-2.5 py-0.5 rounded-full subtle-surface font-medium">${escapeHtml(activeCard.topic)} · ${escapeHtml(activeCard.pos || 'term')}</span>
+                <span>${dueCards.length > 0 ? `Còn ${dueCards.length} thẻ đến hạn` : 'Đã ôn hết! Đang xem lại'}</span>
+              </div>
+
+              <div class="flashcard-wrap cursor-pointer" onclick="flipFlashcard()">
+                <div id="fc-inner" class="flashcard-inner min-h-[230px] ${currentCardFlipped ? 'flipped' : ''}">
+                  <!-- Front -->
+                  <div class="flashcard-face absolute inset-0 flex flex-col items-center justify-center text-center p-6 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+                    <div class="text-2xl sm:text-3xl font-bold tracking-tight">${escapeHtml(activeCard.word)}</div>
+                    ${activeCard.ipa ? `<div class="text-sm text-[var(--muted-foreground)] mt-1.5 font-mono">${escapeHtml(activeCard.ipa)}</div>` : ''}
+                    <button type="button" onclick="event.stopPropagation(); speakText('${escapeHtml(activeCard.word.replace(/'/g, ''))}', 0.88)" class="btn-secondary mt-4 px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">${ICONS.volume} Nghe phát âm</button>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-5">Nhấn vào thẻ để xem nghĩa, collocations &amp; ví dụ</div>
+                  </div>
+                  <!-- Back -->
+                  <div class="flashcard-face flashcard-back absolute inset-0 flex flex-col justify-between p-5 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-y-auto">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="text-lg font-bold">${escapeHtml(activeCard.word)}</div>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full tint-primary">${escapeHtml(activeCard.vi)}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${escapeHtml(activeCard.en || '')}</p>
+                      ${activeCard.collocations && activeCard.collocations.length ? `<div class="text-xs"><strong>Collocations:</strong> ${activeCard.collocations.map(c => `<span class="inline-block px-2 py-0.5 rounded subtle-surface mr-1 mt-1">${escapeHtml(c)}</span>`).join('')}</div>` : ''}
+                      ${activeCard.example ? `<div class="text-xs sm:text-sm italic border-l-2 pl-3 py-0.5" style="border-color:var(--primary);">“${escapeHtml(activeCard.example)}”</div>` : ''}
+                      ${activeCard.paraphrase ? `<div class="text-xs text-[var(--muted-foreground)]"><strong>Paraphrase:</strong> ${escapeHtml(activeCard.paraphrase)}</div>` : ''}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <button type="button" onclick="rateVocab('${activeCard.id}', 1)" class="px-3 py-2.5 rounded-xl text-xs font-semibold tint-error border border-[var(--border)]">Lại<br><span class="font-normal opacity-80">10 phút</span></button>
+                <button type="button" onclick="rateVocab('${activeCard.id}', 2)" class="px-3 py-2.5 rounded-xl text-xs font-semibold tint-warning border border-[var(--border)]">Khó<br><span class="font-normal opacity-80">1 ngày</span></button>
+                <button type="button" onclick="rateVocab('${activeCard.id}', 3)" class="px-3 py-2.5 rounded-xl text-xs font-semibold tint-primary border border-[var(--border)]">Tốt<br><span class="font-normal opacity-80">${nextIntervalLabel(activeCard.id, 3)}</span></button>
+                <button type="button" onclick="rateVocab('${activeCard.id}', 4)" class="px-3 py-2.5 rounded-xl text-xs font-semibold tint-success border border-[var(--border)]">Dễ<br><span class="font-normal opacity-80">${nextIntervalLabel(activeCard.id, 4)}</span></button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Compact List Preview -->
+          <div class="soft-card p-4">
+            <h2 class="text-sm font-bold mb-3">Danh sách từ trong chủ đề (${pool.length})</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${pool.slice(0, 12).map(c => {
+                const p = state.vocabProgress[c.id];
+                const badge = !p ? 'Mới' : p.interval >= 7 ? 'Đã thuộc' : `${p.interval}d`;
+                return `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--border)] text-xs">
+                    <div class="min-w-0">
+                      <div class="font-semibold truncate">${escapeHtml(c.word)}</div>
+                      <div class="text-[var(--muted-foreground)] truncate">${escapeHtml(c.vi)}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full shrink-0 ${p && p.interval >= 7 ? 'tint-success' : 'subtle-surface text-[var(--muted-foreground)]'}">${badge}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setVocabTopic(t) {
+      state.ui.vocabTopic = t;
+      currentCardFlipped = false;
+      saveState();
+      renderView();
+    }
+    function flipFlashcard() {
+      currentCardFlipped = !currentCardFlipped;
+      const el = document.getElementById('fc-inner');
+      if (el) el.classList.toggle('flipped', currentCardFlipped);
+    }
+    function computeSM2(prev, rating) {
+      const p = prev || { reps: 0, interval: 0, ease: 2.5 };
+      let { reps, interval, ease } = p;
+      const dayMs = 86400000;
+      if (rating === 1) {
+        return { reps: 0, interval: 0, ease: Math.max(1.3, ease - 0.2), due: Date.now() + 10 * 60000, lastRating: 1 };
+      }
+      if (rating === 2) {
+        return { reps: reps + 1, interval: 1, ease: Math.max(1.3, ease - 0.15), due: Date.now() + dayMs, lastRating: 2 };
+      }
+      if (rating === 3) {
+        interval = reps === 0 ? 1 : reps === 1 ? 4 : Math.round(interval * ease);
+        return { reps: reps + 1, interval, ease, due: Date.now() + interval * dayMs, lastRating: 3 };
+      }
+      interval = reps === 0 ? 4 : Math.round((interval || 3) * ease * 1.3);
+      return { reps: reps + 1, interval, ease: ease + 0.15, due: Date.now() + interval * dayMs, lastRating: 4 };
+    }
+    function nextIntervalLabel(id, rating) {
+      const next = computeSM2(state.vocabProgress[id], rating);
+      return `${next.interval} ngày`;
+    }
+    function rateVocab(id, rating) {
+      state.vocabProgress[id] = computeSM2(state.vocabProgress[id], rating);
+      state.activityLog[todayStr()] = (state.activityLog[todayStr()] || 0) + 1;
+      currentCardFlipped = false;
+      saveState();
+      updateChrome();
+      renderView();
+    }
+    function addCustomVocab() {
+      const word = document.getElementById('nv-word').value.trim();
+      const vi = document.getElementById('nv-vi').value.trim();
+      const en = document.getElementById('nv-en').value.trim();
+      const topic = document.getElementById('nv-topic').value;
+      const example = document.getElementById('nv-ex').value.trim();
+      if (!word || !vi) {
+        showToast('Vui lòng nhập ít nhất Từ và Nghĩa tiếng Việt.', 'warning');
+        return;
+      }
+      state.customVocab.unshift({ id: 'cv_' + Date.now(), word, vi, en, topic, pos: 'custom', ipa: '', collocations: [], example, paraphrase: '' });
+      saveState();
+      showToast(`Đã thêm "${word}" vào kho từ vựng SRS!`, 'success');
+      renderView();
+    }
+
+    /* ======================== VIEW 5: LISTENING & READING ======================== */
+    let practiceTimer = null;
+    let practiceSecsLeft = 0;
+    let practiceRunning = false;
+    let practiceDraft = {}; // { qId: answer }
+    let listeningRate = 0.92;
+
+    function startStopPracticeTimer(defaultMins) {
+      if (practiceRunning) {
+        clearInterval(practiceTimer);
+        practiceRunning = false;
+        renderPracticeTimer();
+        return;
+      }
+      if (practiceSecsLeft <= 0) practiceSecsLeft = defaultMins * 60;
+      practiceRunning = true;
+      practiceTimer = setInterval(() => {
+        if (practiceSecsLeft > 0) {
+          practiceSecsLeft--;
+          renderPracticeTimer();
+        } else {
+          clearInterval(practiceTimer);
+          practiceRunning = false;
+          showToast('Hết giờ làm bài! Hãy bấm nộp bài để xem điểm.', 'warning');
+          renderPracticeTimer();
+        }
+      }, 1000);
+      renderPracticeTimer();
+    }
+    function resetPracticeTimer(defaultMins) {
+      clearInterval(practiceTimer);
+      practiceRunning = false;
+      practiceSecsLeft = defaultMins * 60;
+      renderPracticeTimer();
+    }
+    function fmtClock(sec) {
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+    function renderPracticeTimer() {
+      const el = document.getElementById('practice-clock');
+      const btn = document.getElementById('practice-timer-btn');
+      if (el) el.textContent = fmtClock(practiceSecsLeft);
+      if (btn) btn.textContent = practiceRunning ? 'Tạm dừng' : 'Bắt đầu';
+    }
+
+    function renderPractice() {
+      const mode = state.ui.practiceTab || 'reading';
+      if (mode === 'reading') {
+        const p = READING_PASSAGES.find(x => x.id === state.ui.activeReading) || READING_PASSAGES[0];
+        if (practiceSecsLeft === 0 && !practiceRunning) practiceSecsLeft = p.mins * 60;
+        const saved = state.readingResults[p.id];
+        const fontCls = state.ui.readingFontSize === 'large' ? 'text-base leading-relaxed' : 'text-sm leading-relaxed';
+
+        return `
+          <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-bold tracking-tight">Listening &amp; Reading Lab</h1>
+                <p class="text-sm text-[var(--muted-foreground)] mt-1">Luyện thi bấm giờ, chấm điểm tự động và xem giải thích bằng chứng paraphrase.</p>
+              </div>
+              <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] p-1 rounded-xl w-fit">
+                <button type="button" onclick="switchPracticeTab('reading')" class="px-3 py-1.5 rounded-lg text-xs font-semibold btn-primary">Reading (3)</button>
+                <button type="button" onclick="switchPracticeTab('listening')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--foreground)]">Listening (3)</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 soft-card p-3.5">
+              <div class="flex gap-2 overflow-x-auto no-scrollbar">
+                ${READING_PASSAGES.map((rp, i) => `
+                  <button type="button" onclick="selectReading('${rp.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 border border-[var(--border)] ${rp.id === p.id ? 'btn-primary border-transparent' : 'btn-secondary'}">Bài ${i + 1}${state.readingResults[rp.id] ? ` · ${state.readingResults[rp.id].band.toFixed(1)}` : ''}</button>
+                `).join('')}
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="practice-clock" class="font-mono text-sm font-bold tabular px-2.5 py-1 rounded-lg subtle-surface">${fmtClock(practiceSecsLeft)}</span>
+                <button id="practice-timer-btn" type="button" onclick="startStopPracticeTimer(${p.mins})" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">${practiceRunning ? 'Tạm dừng' : 'Bắt đầu'}</button>
+                <button type="button" onclick="resetPracticeTimer(${p.mins})" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">Đặt lại</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+              <article class="soft-card p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-md tint-primary">${p.level}</span>
+                  <button type="button" onclick="state.ui.readingFontSize = state.ui.readingFontSize === 'large' ? 'normal' : 'large'; saveState(); renderView();" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline">Cỡ chữ: ${state.ui.readingFontSize === 'large' ? 'Lớn' : 'Vừa'}</button>
+                </div>
+                <h2 class="text-lg font-bold">${escapeHtml(p.title)}</h2>
+                <div class="space-y-3 ${fontCls}">
+                  ${p.paragraphs.map(para => `<p>${escapeHtml(para)}</p>`).join('')}
+                </div>
+              </article>
+
+              <section class="soft-card p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-base font-bold">Câu hỏi (${p.questions.length})</h3>
+                  ${saved ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full tint-success tabular">Band ${saved.band.toFixed(1)} (${saved.score}/${saved.total})</span>` : ''}
+                </div>
+                <div class="space-y-3">
+                  ${p.questions.map((q, idx) => renderPracticeQuestion(q, idx, saved)).join('')}
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <button type="button" onclick="submitReading('${p.id}')" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Nộp bài &amp; chấm điểm</button>
+                  ${saved ? `<button type="button" onclick="resetReading('${p.id}')" class="btn-secondary px-4 py-2 rounded-xl text-sm font-medium">Làm lại</button>` : ''}
+                </div>
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      // Listening tab
+      const l = LISTENING_TESTS.find(x => x.id === state.ui.activeListening) || LISTENING_TESTS[0];
+      const saved = state.listeningResults[l.id];
+      return `
+        <div class="space-y-5 max-w-4xl">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-bold tracking-tight">Listening &amp; Reading Lab</h1>
+              <p class="text-sm text-[var(--muted-foreground)] mt-1">Audio tiếng Anh tổng hợp bằng Web Speech API tích hợp sẵn — chỉnh tốc độ 0.8x đến 1.15x.</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] p-1 rounded-xl w-fit">
+              <button type="button" onclick="switchPracticeTab('reading')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--foreground)]">Reading (3)</button>
+              <button type="button" onclick="switchPracticeTab('listening')" class="px-3 py-1.5 rounded-lg text-xs font-semibold btn-primary">Listening (3)</button>
+            </div>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${LISTENING_TESTS.map((lt, i) => `
+              <button type="button" onclick="selectListening('${lt.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 border border-[var(--border)] ${lt.id === l.id ? 'btn-primary border-transparent' : 'btn-secondary'}">Audio ${i + 1}: ${lt.section.split('·')[0].trim()}${state.listeningResults[lt.id] ? ` · ${state.listeningResults[lt.id].band.toFixed(1)}` : ''}</button>
+            `).join('')}
+          </div>
+
+          <div class="soft-card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md tint-primary">${l.section}</span>
+                <h2 class="text-lg font-bold mt-1.5">${escapeHtml(l.title)}</h2>
+              </div>
+              ${saved ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full tint-success tabular">Band ${saved.band.toFixed(1)} (${saved.score}/${saved.total})</span>` : ''}
+            </div>
+
+            <div class="subtle-surface rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="playListeningAudio('${l.id}')" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">${ICONS.volume} Phát audio</button>
+                <button type="button" onclick="stopSpeech()" class="btn-secondary px-3 py-2 rounded-xl text-xs font-medium">Dừng</button>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="text-[var(--muted-foreground)]">Tốc độ:</span>
+                ${[0.8, 0.92, 1.0, 1.15].map(r => `<button type="button" onclick="listeningRate=${r}; renderView();" class="px-2 py-1 rounded-md border border-[var(--border)] ${listeningRate === r ? 'btn-primary border-transparent' : 'btn-secondary'}">${r}x</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              ${l.questions.map((q, idx) => renderPracticeQuestion(q, idx, saved)).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <button type="button" onclick="submitListening('${l.id}')" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Nộp bài Listening</button>
+              <button type="button" onclick="state.ui.showListeningScript=!state.ui.showListeningScript; saveState(); renderView();" class="btn-secondary px-4 py-2 rounded-xl text-sm font-medium">${state.ui.showListeningScript ? 'Ẩn transcript' : 'Hiện transcript'}</button>
+              ${saved ? `<button type="button" onclick="resetListening('${l.id}')" class="btn-secondary px-4 py-2 rounded-xl text-sm font-medium">Làm lại</button>` : ''}
+            </div>
+
+            ${state.ui.showListeningScript ? `<div class="p-3.5 rounded-xl border border-[var(--border)] text-xs sm:text-sm leading-relaxed bg-[var(--background)]"><strong>Transcript:</strong><br/>${escapeHtml(l.script)}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPracticeQuestion(q, idx, saved) {
+      const val = saved ? saved.answers[q.id] : practiceDraft[q.id];
+      const norm = (s) => String(s || '').trim().toLowerCase();
+      const isRight = saved && (q.id === 'l3q1' ? ['15', 'fifteen'].includes(norm(val)) : norm(val) === norm(q.ans));
+      return `
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="text-xs sm:text-sm font-medium">${idx + 1}. ${escapeHtml(q.q)}</div>
+          ${q.type === 'fill' ? `
+            <input type="text" data-pq="${q.id}" value="${escapeHtml(val || '')}" placeholder="Nhập từ còn thiếu..." class="input-field w-full px-3 py-1.5 text-xs sm:text-sm" ${saved ? 'disabled' : ''} />
+          ` : `
+            <div class="flex flex-col gap-1.5">
+              ${q.options.map((opt, oi) => {
+                const active = val === opt;
+                let cls = active ? 'tint-primary border-[var(--primary)] font-semibold' : 'border-[var(--border)]';
+                if (saved) {
+                  if (opt === q.ans) cls = 'tint-success border-[var(--success)] font-semibold';
+                  else if (active && !isRight) cls = 'tint-error border-[var(--error)]';
+                }
+                return `<button type="button" ${saved ? 'disabled' : ''} onclick="selectPracticeOption('${q.id}', ${oi})" class="text-left text-xs px-3 py-1.5 rounded-lg border ${cls}">${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+          `}
+          ${saved ? `<div class="text-xs p-2 rounded-lg ${isRight ? 'tint-success' : 'tint-error'}">${isRight ? 'Đúng!' : `Đáp án đúng: ${escapeHtml(q.ans)}.`} ${escapeHtml(q.exp)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function playListeningAudio(id) {
+      const l = LISTENING_TESTS.find(x => x.id === id);
+      if (l) speakText(l.script, listeningRate);
+    }
+    function selectPracticeOption(qId, oi) {
+      const allQs = [...READING_PASSAGES.flatMap(p => p.questions), ...LISTENING_TESTS.flatMap(l => l.questions)];
+      const q = allQs.find(x => x.id === qId);
+      if (q && q.options && q.options[oi] !== undefined) {
+        practiceDraft[qId] = q.options[oi];
+        renderView();
+      }
+    }
+
+    function switchPracticeTab(t) {
+      stopSpeech();
+      clearInterval(practiceTimer);
+      practiceRunning = false;
+      practiceSecsLeft = 0;
+      state.ui.practiceTab = t;
+      saveState();
+      renderView();
+    }
+    function selectReading(id) {
+      clearInterval(practiceTimer);
+      practiceRunning = false;
+      practiceSecsLeft = 0;
+      practiceDraft = {};
+      state.ui.activeReading = id;
+      saveState();
+      renderView();
+    }
+    function selectListening(id) {
+      stopSpeech();
+      practiceDraft = {};
+      state.ui.activeListening = id;
+      state.ui.showListeningScript = false;
+      saveState();
+      renderView();
+    }
+    function scoreToBand(score, total) {
+      const r = score / total;
+      return r >= 0.95 ? 8.5 : r >= 0.8 ? 8.0 : r >= 0.65 ? 7.0 : r >= 0.5 ? 6.5 : r >= 0.35 ? 5.5 : 4.5;
+    }
+    function submitReading(id) {
+      const p = READING_PASSAGES.find(x => x.id === id);
+      const ans = {};
+      let score = 0;
+      p.questions.forEach(q => {
+        const v = practiceDraft[q.id] || '';
+        ans[q.id] = v;
+        if (String(v).trim().toLowerCase() === String(q.ans).trim().toLowerCase()) score++;
+      });
+      const band = scoreToBand(score, p.questions.length);
+      state.readingResults[id] = { score, total: p.questions.length, band, answers: ans, date: todayStr() };
+      state.activityLog[todayStr()] = (state.activityLog[todayStr()] || 0) + 1;
+      clearInterval(practiceTimer);
+      practiceRunning = false;
+      saveState();
+      updateChrome();
+      showToast(`Reading hoàn tất: ${score}/${p.questions.length} · Band ${band.toFixed(1)}`, 'success');
+      renderView();
+    }
+    function resetReading(id) {
+      delete state.readingResults[id];
+      practiceDraft = {};
+      saveState();
+      updateChrome();
+      renderView();
+    }
+    function submitListening(id) {
+      const l = LISTENING_TESTS.find(x => x.id === id);
+      const ans = {};
+      let score = 0;
+      l.questions.forEach(q => {
+        const v = practiceDraft[q.id] || '';
+        ans[q.id] = v;
+        const nv = String(v).trim().toLowerCase();
+        if (q.id === 'l3q1' ? ['15', 'fifteen'].includes(nv) : nv === String(q.ans).trim().toLowerCase()) score++;
+      });
+      const band = scoreToBand(score, l.questions.length);
+      state.listeningResults[id] = { score, total: l.questions.length, band, answers: ans, date: todayStr() };
+      state.activityLog[todayStr()] = (state.activityLog[todayStr()] || 0) + 1;
+      saveState();
+      updateChrome();
+      showToast(`Listening hoàn tất: ${score}/${l.questions.length} · Band ${band.toFixed(1)}`, 'success');
+      renderView();
+    }
+    function resetListening(id) {
+      delete state.listeningResults[id];
+      practiceDraft = {};
+      saveState();
+      updateChrome();
+      renderView();
+    }
+
+    /* ======================== VIEW 6: WRITING STUDIO ======================== */
+    let writingTimer = null;
+    let writingSecsLeft = 0;
+    let writingRunning = false;
+    let latestWritingEval = null;
+
+    function toggleWritingTimer(mins) {
+      if (writingRunning) {
+        clearInterval(writingTimer);
+        writingRunning = false;
+        const b = document.getElementById('w-timer-btn');
+        if (b) b.textContent = 'Tiếp tục';
+        return;
+      }
+      if (writingSecsLeft <= 0) writingSecsLeft = mins * 60;
+      writingRunning = true;
+      const b = document.getElementById('w-timer-btn');
+      if (b) b.textContent = 'Tạm dừng';
+      writingTimer = setInterval(() => {
+        if (writingSecsLeft > 0) {
+          writingSecsLeft--;
+          const el = document.getElementById('w-clock');
+          if (el) el.textContent = fmtClock(writingSecsLeft);
+        } else {
+          clearInterval(writingTimer);
+          writingRunning = false;
+          showToast('Hết giờ Writing! Hãy rà lại lỗi và bấm chấm bài.', 'warning');
+        }
+      }, 1000);
+    }
+
+    function evaluateEssay(text, promptObj) {
+      const clean = text.trim();
+      const wordsArr = clean.match(/[A-Za-zÀ-ỹ]+(?:['’-][A-Za-zÀ-ỹ]+)*/g) || [];
+      const wc = wordsArr.length;
+      const lowerText = clean.toLowerCase();
+      const paragraphs = clean.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+      const sentences = clean.split(/[.!?]+/).map(x => x.trim()).filter(x => x.length > 4);
+      const avgSentLen = sentences.length ? wc / sentences.length : 0;
+
+      const uniqueWords = new Set(wordsArr.map(w => w.toLowerCase()));
+      const ttr = wc ? uniqueWords.size / wc : 0;
+
+      const cohesiveHits = COHESIVE_DEVICES.filter(c => new RegExp(`\\b${c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(lowerText));
+      const academicHits = ACADEMIC_WORDS.filter(a => new RegExp(`\\b${a}\\b`, 'i').test(lowerText));
+
+      const complexRegex = /\b(although|even though|whereas|while|despite|which|whose|whom|unless|provided that|if|not only|had|were it)\b/gi;
+      const complexHits = (clean.match(complexRegex) || []).length;
+
+      // Frequent non-stopword detector
+      const stops = new Set(['the','and','that','this','with','for','are','have','from','they','will','more','than','their','been','also','into','only','such','very','most','some','many','people','can','should','would','could','about','there','what','when','which','because','being','them','these','those','other','over','much','each','both','very','have','has','not','but','was','were','our','your','its']);
+      const freq = {};
+      wordsArr.forEach(w => {
+        const lw = w.toLowerCase();
+        if (lw.length >= 4 && !stops.has(lw)) freq[lw] = (freq[lw] || 0) + 1;
+      });
+      const repeats = Object.entries(freq).filter(([, c]) => c >= 5).sort((a, b) => b[1] - a[1]).slice(0, 4);
+
+      // TR/TA
+      let tr = 5.0;
+      if (wc >= promptObj.minWords * 1.05) tr += 1.5;
+      else if (wc >= promptObj.minWords) tr += 1.0;
+      else if (wc >= promptObj.minWords * 0.7) tr += 0.5;
+      if (paragraphs.length >= 4) tr += 1.0;
+      else if (paragraphs.length >= 3) tr += 0.5;
+      if (promptObj.type === 'Task 1' && /\boverall\b/i.test(lowerText)) tr += 0.5;
+      tr = Math.min(8.5, tr);
+
+      // CC
+      let cc = 5.0;
+      if (cohesiveHits.length >= 6) cc += 2.0;
+      else if (cohesiveHits.length >= 4) cc += 1.5;
+      else if (cohesiveHits.length >= 2) cc += 0.5;
+      if (paragraphs.length >= 4) cc += 0.5;
+      cc = Math.min(8.5, cc);
+
+      // LR
+      let lr = 5.0;
+      if (academicHits.length >= 8) lr += 2.0;
+      else if (academicHits.length >= 5) lr += 1.5;
+      else if (academicHits.length >= 2) lr += 0.5;
+      if (ttr >= 0.58 && wc >= 120) lr += 1.0;
+      else if (ttr >= 0.5 && wc >= 80) lr += 0.5;
+      if (repeats.length >= 2) lr -= 0.5;
+      lr = Math.max(4.5, Math.min(8.5, lr));
+
+      // GRA
+      let gra = 5.0;
+      if (complexHits >= 5) gra += 2.0;
+      else if (complexHits >= 3) gra += 1.5;
+      else if (complexHits >= 1) gra += 0.5;
+      if (avgSentLen >= 16 && avgSentLen <= 28) gra += 1.0;
+      else if (avgSentLen >= 12 && avgSentLen <= 32) gra += 0.5;
+      gra = Math.min(8.5, gra);
+
+      const overall = roundHalf((tr + cc + lr + gra) / 4);
+
+      const tips = [];
+      if (wc < promptObj.minWords) tips.push(`Bài viết còn ngắn (${wc}/${promptObj.minWords} từ tối thiểu). Bổ sung thêm ví dụ hoặc giải thích hệ quả.`);
+      if (paragraphs.length < 4) tips.push(`Nên chia thành 4 đoạn rõ ràng (Mở bài, 2 Thân bài, Kết bài${promptObj.type === 'Task 1' ? ' hoặc Overview' : ''}).`);
+      if (promptObj.type === 'Task 1' && !/\boverall\b/i.test(lowerText)) tips.push('Task 1 nên có từ khóa/đoạn "Overall" nêu xu hướng tổng quát rõ ràng.');
+      if (cohesiveHits.length < 4) tips.push('Đa dạng hóa từ nối mạch lạc (However, Consequently, Whereas, Conversely...).');
+      if (academicHits.length < 5) tips.push(`Tăng cường collocations học thuật (gợi ý cho đề này: ${promptObj.vocab.slice(0, 4).join(', ')}).`);
+      if (repeats.length > 0) tips.push(`Các từ lặp nhiều cần paraphrase: ${repeats.map(([w, c]) => `"${w}" (${c} lần)`).join(', ')}.`);
+      if (complexHits < 3) tips.push('Thêm ít nhất 3 câu phức (although, whereas, which, mệnh đề rút gọn, điều kiện đảo ngữ) để nâng GRA.');
+      if (!tips.length) tips.push('Cấu trúc, từ vựng và độ dài rất tốt! Bước tiếp theo: rà soát ngữ pháp vi mô & tính sắc bén của luận điểm.');
+
+      // Build highlighted HTML safely
+      let highlighted = escapeHtml(clean);
+      const safeAcademic = [...academicHits].sort((a, b) => b.length - a.length);
+      safeAcademic.forEach(w => {
+        highlighted = highlighted.replace(new RegExp(`\\b(${w})\\b`, 'gi'), '<mark class="hl-academic">$1</mark>');
+      });
+      const safeCohesive = [...cohesiveHits].sort((a, b) => b.length - a.length);
+      safeCohesive.forEach(c => {
+        highlighted = highlighted.replace(new RegExp(`\\b(${c})\\b`, 'gi'), '<mark class="hl-cohesive">$1</mark>');
+      });
+      highlighted = highlighted.replace(/\n/g, '<br/>');
+
+      return {
+        wc, paragraphs: paragraphs.length, sentences: sentences.length,
+        avgSentLen: Math.round(avgSentLen), ttr: Math.round(ttr * 100),
+        cohesiveHits, academicHits, repeats,
+        criteria: { TR: roundHalf(tr), CC: roundHalf(cc), LR: roundHalf(lr), GRA: roundHalf(gra) },
+        overall, tips, highlighted
+      };
+    }
+
+    function renderWriting() {
+      const p = WRITING_PROMPTS.find(x => x.id === state.ui.activeWriting) || WRITING_PROMPTS[0];
+      const draft = state.writingDrafts[p.id] || '';
+      const wc = (draft.trim().match(/[A-Za-zÀ-ỹ]+(?:['’-][A-Za-zÀ-ỹ]+)*/g) || []).length;
+      if (writingSecsLeft === 0 && !writingRunning) writingSecsLeft = p.mins * 60;
+      const ev = latestWritingEval && latestWritingEval.promptId === p.id ? latestWritingEval : null;
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-bold tracking-tight">Writing Studio (Task 1 &amp; 2)</h1>
+              <p class="text-sm text-[var(--muted-foreground)] mt-1">Soạn thảo tự lưu, đếm từ/giờ và phân tích tự động 4 tiêu chí TR · CC · LR · GRA ngay trên trình duyệt.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="w-clock" class="font-mono text-sm font-bold tabular px-2.5 py-1.5 rounded-lg soft-card">${fmtClock(writingSecsLeft)}</span>
+              <button id="w-timer-btn" type="button" onclick="toggleWritingTimer(${p.mins})" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">${writingRunning ? 'Tạm dừng' : 'Bắt đầu'}</button>
+            </div>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${WRITING_PROMPTS.map(wp => `
+              <button type="button" onclick="selectWritingPrompt('${wp.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 border border-[var(--border)] ${wp.id === p.id ? 'btn-primary border-transparent' : 'btn-secondary'}">${wp.type}: ${wp.category}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+            <div class="lg:col-span-2 space-y-4">
+              <div class="soft-card p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full tint-primary">${p.type} · ${p.category}</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">Tối thiểu ${p.minWords} từ · ${p.mins} phút</span>
+                </div>
+                <p class="text-sm font-medium leading-relaxed">${escapeHtml(p.prompt)}</p>
+                ${p.chartType ? renderWritingTask1Chart(p.chartType) : ''}
+              </div>
+
+              <div class="soft-card p-4 space-y-3">
+                <textarea id="writing-editor" class="input-field writing-textarea w-full p-3.5 text-sm leading-relaxed resize-y" placeholder="Bắt đầu viết bài ${p.type} của bạn tại đây (tự động lưu nháp)..." oninput="onWritingInput('${p.id}', this.value)">${escapeHtml(draft)}</textarea>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 text-xs">
+                    <span class="font-semibold tabular ${wc >= p.minWords ? '' : 'text-[var(--muted-foreground)]'}" id="w-wordcount" style="${wc >= p.minWords ? 'color:var(--success);' : ''}">${wc} / ${p.minWords} từ</span>
+                    <button type="button" onclick="insertSampleOpening('${p.id}')" class="underline text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Chèn mở bài mẫu tham khảo</button>
+                  </div>
+                  <button type="button" onclick="analyzeWriting('${p.id}')" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Phân tích &amp; lưu bài</button>
+                </div>
+              </div>
+
+              ${ev ? `
+                <div class="soft-card p-5 space-y-4 fade-in">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div class="text-xs text-[var(--muted-foreground)]">Ước lượng sơ bộ theo chỉ số văn bản (heuristic)</div>
+                      <h2 class="text-xl font-bold mt-0.5 tabular">Band ${ev.overall.toFixed(1)}</h2>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded-full tint-warning">Không thay thế chấm AI/giám khảo thật</span>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    ${Object.entries(ev.criteria).map(([k, v]) => `
+                      <div class="subtle-surface rounded-xl p-2.5 text-center">
+                        <div class="text-xs text-[var(--muted-foreground)]">${k}</div>
+                        <div class="text-lg font-bold tabular">${v.toFixed(1)}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                  <div class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)]">
+                    <span>${ev.paragraphs} đoạn</span>
+                    <span>Độ đa dạng từ: ${ev.ttr}%</span>
+                    <span>Câu TB: ${ev.avgSentLen} từ</span>
+                    <span>Từ nối: ${ev.cohesiveHits.length}</span>
+                    <span>Từ học thuật: ${ev.academicHits.length}</span>
+                  </div>
+                  <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5">
+                    ${ev.tips.map(t => `<li>${escapeHtml(t)}</li>`).join('')}
+                  </ul>
+                  <div class="pt-3 border-t border-[var(--border)] space-y-2">
+                    <div class="flex flex-wrap items-center gap-3 text-xs">
+                      <span class="font-semibold">Bản xem có đánh dấu:</span>
+                      <span class="hl-cohesive">Từ nối (${ev.cohesiveHits.length})</span>
+                      <span class="hl-academic">Từ học thuật (${ev.academicHits.length})</span>
+                    </div>
+                    <div class="text-xs sm:text-sm leading-relaxed p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">${ev.highlighted}</div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <aside class="space-y-4">
+              <div class="soft-card p-4 space-y-2.5">
+                <h3 class="text-sm font-bold">Dàn ý gợi ý Band 8.0</h3>
+                <ol class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-decimal pl-4 leading-relaxed">
+                  ${p.outline.map(o => `<li>${escapeHtml(o)}</li>`).join('')}
+                </ol>
+              </div>
+              <div class="soft-card p-4 space-y-2">
+                <h3 class="text-sm font-bold">Từ vựng nên dùng</h3>
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.vocab.map(v => `<span class="text-xs px-2 py-1 rounded-md subtle-surface font-medium">${escapeHtml(v)}</span>`).join('')}
+                </div>
+              </div>
+              ${state.writingHistory.length ? `
+                <div class="soft-card p-4 space-y-2">
+                  <h3 class="text-sm font-bold">Lịch sử nộp bài (${state.writingHistory.length})</h3>
+                  <div class="space-y-1.5">
+                    ${state.writingHistory.slice(0, 5).map(h => `
+                      <div class="flex items-center justify-between text-xs p-2 rounded-lg border border-[var(--border)]">
+                        <div class="min-w-0 truncate">
+                          <div class="font-medium truncate">${escapeHtml(h.promptTitle)}</div>
+                          <div class="text-[var(--muted-foreground)]">${h.words} từ · ${h.date}</div>
+                        </div>
+                        <span class="font-bold tabular px-2 py-0.5 rounded-full tint-primary shrink-0">${h.band.toFixed(1)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </aside>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectWritingPrompt(id) {
+      clearInterval(writingTimer);
+      writingRunning = false;
+      writingSecsLeft = 0;
+      latestWritingEval = null;
+      state.ui.activeWriting = id;
+      saveState();
+      renderView();
+    }
+    function onWritingInput(id, val) {
+      state.writingDrafts[id] = val;
+      saveState();
+      const p = WRITING_PROMPTS.find(x => x.id === id);
+      const wc = (val.trim().match(/[A-Za-zÀ-ỹ]+(?:['’-][A-Za-zÀ-ỹ]+)*/g) || []).length;
+      const el = document.getElementById('w-wordcount');
+      if (el) {
+        el.textContent = `${wc} / ${p.minWords} từ`;
+        el.style.color = wc >= p.minWords ? 'var(--success)' : '';
+      }
+    }
+    function insertSampleOpening(id) {
+      const p = WRITING_PROMPTS.find(x => x.id === id);
+      const ed = document.getElementById('writing-editor');
+      if (!p || !ed) return;
+      const next = (ed.value ? ed.value.trim() + '\n\n' : '') + p.sample;
+      ed.value = next;
+      onWritingInput(id, next);
+      showToast('Đã chèn đoạn mở bài mẫu để tham khảo.', 'info');
+    }
+    function analyzeWriting(id) {
+      const p = WRITING_PROMPTS.find(x => x.id === id);
+      const text = (state.writingDrafts[id] || '').trim();
+      if (text.length < 30) {
+        showToast('Hãy viết ít nhất vài câu trước khi phân tích.', 'warning');
+        return;
+      }
+      const res = evaluateEssay(text, p);
+      latestWritingEval = { promptId: id, ...res };
+      state.writingHistory.unshift({
+        id: 'wh_' + Date.now(),
+        promptId: id,
+        promptTitle: `${p.type}: ${p.category}`,
+        type: p.type,
+        words: res.wc,
+        band: res.overall,
+        criteria: res.criteria,
+        date: todayStr()
+      });
+      state.activityLog[todayStr()] = (state.activityLog[todayStr()] || 0) + 1;
+      saveState();
+      updateChrome();
+      showToast(`Đã phân tích & lưu! Band ước lượng: ${res.overall.toFixed(1)}`, 'success');
+      renderView();
+    }
+
+    /* ======================== VIEW 7: SPEAKING LAB ======================== */
+    let spTimer = null;
+    let spSecs = 0;
+    let spPhase = 'idle'; // idle | prep | speak
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordedAudioUrl = null;
+    let isRecording = false;
+    let spSelf = { fc: 7.0, lr: 7.0, gra: 7.0, pr: 7.0 };
+    let showSpScaffold = { tips: false, sample: false };
+
+    function renderSpeaking() {
+      const s = SPEAKING_PROMPTS.find(x => x.id === state.ui.activeSpeaking) || SPEAKING_PROMPTS[0];
+      const selfAvg = roundHalf((spSelf.fc + spSelf.lr + spSelf.gra + spSelf.pr) / 4);
+      return `
+        <div class="space-y-5 max-w-4xl">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Speaking Lab (Part 1–3)</h1>
+            <p class="text-sm text-[var(--muted-foreground)] mt-1">Giám khảo ảo đọc câu hỏi, đồng hồ chuẩn bị/nói giống phòng thi và ghi âm nghe lại trực tiếp.</p>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${SPEAKING_PROMPTS.map(sp => `
+              <button type="button" onclick="selectSpeaking('${sp.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 border border-[var(--border)] ${sp.id === s.id ? 'btn-primary border-transparent' : 'btn-secondary'}">${sp.part}: ${escapeHtml(sp.topic)}</button>
+            `).join('')}
+          </div>
+
+          <div class="soft-card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full tint-primary">${s.part} · ${escapeHtml(s.topic)}</span>
+              <button type="button" onclick="playSpeakingPrompt('${s.id}')" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">${ICONS.volume} Nghe giám khảo hỏi</button>
+            </div>
+            <div class="text-base sm:text-lg font-semibold whitespace-pre-line leading-relaxed">${escapeHtml(s.prompt)}</div>
+
+            <!-- Timer + Recorder Controls -->
+            <div class="subtle-surface rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div id="sp-clock" class="font-mono text-2xl font-bold tabular">${fmtClock(spSecs || s.speakSec)}</div>
+                <div class="text-xs text-[var(--muted-foreground)]" id="sp-phase-label">${spPhase === 'prep' ? 'Đang chuẩn bị ý' : spPhase === 'speak' ? 'Đang nói...' : s.prepSec ? `Chuẩn bị ${s.prepSec}s · Nói ${s.speakSec}s` : `Khuyến nghị nói ${s.speakSec}s`}</div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${s.prepSec ? `<button type="button" onclick="startSpeakingTimer(${s.prepSec}, 'prep')" class="btn-secondary px-3 py-2 rounded-xl text-xs font-semibold">Chuẩn bị 1p</button>` : ''}
+                <button type="button" onclick="startSpeakingTimer(${s.speakSec}, 'speak')" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold">Bắt đầu nói</button>
+                <button type="button" id="rec-btn" onclick="toggleRecording()" class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">${ICONS.mic} ${isRecording ? 'Dừng ghi âm' : 'Ghi âm'}</button>
+              </div>
+            </div>
+
+            ${recordedAudioUrl ? `
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+                <div class="text-xs font-medium">Bản ghi âm của bạn (nghe lại để tự phát hiện filler words &amp; ngữ điệu):</div>
+                <audio controls src="${recordedAudioUrl}" class="w-full h-9"></audio>
+              </div>
+            ` : ''}
+
+            <!-- Collapsible Scaffolding -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="showSpScaffold.tips=!showSpScaffold.tips; renderView();" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">${showSpScaffold.tips ? 'Ẩn gợi ý cấu trúc' : 'Gợi ý cấu trúc &amp; từ vựng'}</button>
+              <button type="button" onclick="showSpScaffold.sample=!showSpScaffold.sample; renderView();" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">${showSpScaffold.sample ? 'Ẩn câu trả lời mẫu' : 'Xem câu trả lời mẫu'}</button>
+            </div>
+
+            ${showSpScaffold.tips ? `
+              <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 text-xs sm:text-sm">
+                <div><strong>Chiến thuật:</strong> ${escapeHtml(s.tips)}</div>
+                <div class="flex flex-wrap gap-1.5">${s.vocab.map(v => `<span class="px-2 py-0.5 rounded subtle-surface text-xs font-medium">${escapeHtml(v)}</span>`).join('')}</div>
+              </div>
+            ` : ''}
+            ${showSpScaffold.sample ? `
+              <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm italic leading-relaxed">“${escapeHtml(s.sample)}”</div>
+            ` : ''}
+          </div>
+
+          <!-- Self-Assessment Rubric -->
+          <div class="soft-card p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold">Tự đánh giá theo 4 tiêu chí IELTS Speaking</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Kéo thanh điểm sau khi nghe lại bản ghi âm để cập nhật Dashboard.</p>
+              </div>
+              <span id="sp-self-avg" class="text-lg font-bold tabular px-3 py-1 rounded-xl tint-primary">${selfAvg.toFixed(1)}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${[
+                { k: 'fc', label: 'Fluency & Coherence' },
+                { k: 'lr', label: 'Lexical Resource' },
+                { k: 'gra', label: 'Grammatical Range' },
+                { k: 'pr', label: 'Pronunciation' }
+              ].map(item => `
+                <label class="space-y-1 text-xs">
+                  <div class="flex justify-between"><span class="font-medium">${item.label}</span><span id="sp-val-${item.k}" class="font-bold tabular">${spSelf[item.k].toFixed(1)}</span></div>
+                  <input type="range" min="4" max="9" step="0.5" value="${spSelf[item.k]}" oninput="updateSpSelf('${item.k}', this.value)" class="w-full accent-[var(--primary)]" />
+                </label>
+              `).join('')}
+            </div>
+            <button type="button" onclick="saveSpeakingSession('${s.id}')" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Lưu kết quả buổi luyện</button>
+          </div>
+
+          ${state.speakingHistory.length ? `
+            <div class="soft-card p-4 space-y-2">
+              <h3 class="text-sm font-bold">Các buổi luyện Speaking gần đây</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${state.speakingHistory.slice(0, 4).map(h => `
+                  <div class="flex items-center justify-between text-xs p-2.5 rounded-lg border border-[var(--border)]">
+                    <div class="min-w-0 truncate">
+                      <div class="font-semibold truncate">${h.part}: ${escapeHtml(h.topic)}</div>
+                      <div class="text-[var(--muted-foreground)]">${h.date}</div>
+                    </div>
+                    <span class="font-bold tabular px-2 py-0.5 rounded-full tint-primary shrink-0">${h.band.toFixed(1)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function playSpeakingPrompt(id) {
+      const s = SPEAKING_PROMPTS.find(x => x.id === id);
+      if (s) speakText(s.prompt.replace(/•/g, ''), 0.94);
+    }
+    function selectSpeaking(id) {
+      clearInterval(spTimer);
+      stopSpeech();
+      spSecs = 0; spPhase = 'idle';
+      recordedAudioUrl = null;
+      showSpScaffold = { tips: false, sample: false };
+      state.ui.activeSpeaking = id;
+      saveState();
+      renderView();
+    }
+    function startSpeakingTimer(sec, phase) {
+      clearInterval(spTimer);
+      spSecs = sec;
+      spPhase = phase;
+      const update = () => {
+        const el = document.getElementById('sp-clock');
+        const lbl = document.getElementById('sp-phase-label');
+        if (el) el.textContent = fmtClock(spSecs);
+        if (lbl) lbl.textContent = spPhase === 'prep' ? 'Đang chuẩn bị ý' : spPhase === 'speak' ? 'Đang nói...' : 'Hoàn tất!';
+      };
+      update();
+      spTimer = setInterval(() => {
+        if (spSecs > 0) { spSecs--; update(); }
+        else { clearInterval(spTimer); spPhase = 'idle'; update(); showToast(phase === 'prep' ? 'Hết 1 phút chuẩn bị — bắt đầu nói!' : 'Đã hoàn thành thời gian nói!', 'info'); }
+      }, 1000);
+    }
+    async function toggleRecording() {
+      if (isRecording && mediaRecorder) {
+        mediaRecorder.stop();
+        isRecording = false;
+        renderView();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Trình duyệt hoặc môi trường này không hỗ trợ ghi âm micro. Bạn vẫn có thể luyện với đồng hồ đếm giờ.', 'warning');
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          recordedAudioUrl = URL.createObjectURL(blob);
+          stream.getTracks().forEach(t => t.stop());
+          renderView();
+        };
+        mediaRecorder.start();
+        isRecording = true;
+        showToast('Đang ghi âm...', 'info');
+        renderView();
+      } catch (err) {
+        showToast('Không thể truy cập micro. Hãy kiểm tra quyền micro hoặc luyện nói theo đồng hồ.', 'warning');
+      }
+    }
+    function updateSpSelf(k, v) {
+      spSelf[k] = parseFloat(v);
+      const valEl = document.getElementById(`sp-val-${k}`);
+      if (valEl) valEl.textContent = spSelf[k].toFixed(1);
+      const avgEl = document.getElementById('sp-self-avg');
+      if (avgEl) avgEl.textContent = roundHalf((spSelf.fc + spSelf.lr + spSelf.gra + spSelf.pr) / 4).toFixed(1);
+    }
+    function saveSpeakingSession(id) {
+      const s = SPEAKING_PROMPTS.find(x => x.id === id);
+      const band = roundHalf((spSelf.fc + spSelf.lr + spSelf.gra + spSelf.pr) / 4);
+      state.speakingHistory.unshift({ id: 'sh_' + Date.now(), promptId: id, topic: s.topic, part: s.part, band, criteria: { ...spSelf }, date: todayStr() });
+      state.activityLog[todayStr()] = (state.activityLog[todayStr()] || 0) + 1;
+      saveState();
+      updateChrome();
+      showToast(`Đã lưu buổi Speaking: Band ${band.toFixed(1)}`, 'success');
+      renderView();
+    }
+
+    /* ======================== VIEW 8: SETTINGS ======================== */
+    let confirmResetOpen = false;
+    function renderSettings() {
+      return `
+        <div class="space-y-5 max-w-2xl">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Cài đặt &amp; Quản lý dữ liệu</h1>
+            <p class="text-sm text-[var(--muted-foreground)] mt-1">Toàn bộ tiến độ hiện được lưu cục bộ trên trình duyệt của bạn (localStorage).</p>
+          </div>
+
+          <div class="soft-card p-5 space-y-4">
+            <h2 class="text-base font-bold">Hồ sơ học tập</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <label class="space-y-1">
+                <span class="text-xs text-[var(--muted-foreground)]">Tên hiển thị</span>
+                <input id="set-name" type="text" value="${escapeHtml(state.profile.name)}" class="input-field w-full px-3 py-2" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-xs text-[var(--muted-foreground)]">Số giờ học mỗi ngày</span>
+                <select id="set-hours" class="input-field w-full px-3 py-2">
+                  ${[2.5, 3.0, 3.5, 4.0, 4.5, 5.0].map(h => `<option value="${h}" ${state.profile.dailyHours === h ? 'selected' : ''}>${h} giờ / ngày</option>`).join('')}
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-xs text-[var(--muted-foreground)]">Band xuất phát</span>
+                <select id="set-start" class="input-field w-full px-3 py-2">
+                  ${[4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0].map(b => `<option value="${b}" ${state.profile.startBand === b ? 'selected' : ''}>Band ${b.toFixed(1)}</option>`).join('')}
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-xs text-[var(--muted-foreground)]">Band mục tiêu</span>
+                <select id="set-target" class="input-field w-full px-3 py-2">
+                  ${[7.0, 7.5, 8.0, 8.5, 9.0].map(b => `<option value="${b}" ${state.profile.targetBand === b ? 'selected' : ''}>Band ${b.toFixed(1)}</option>`).join('')}
+                </select>
+              </label>
+            </div>
+            <button type="button" onclick="saveProfile()" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Lưu cài đặt</button>
+          </div>
+
+          <div class="soft-card p-5 space-y-3">
+            <h2 class="text-base font-bold">Sao lưu &amp; khôi phục tiến độ</h2>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportData()" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold">Xuất file JSON sao lưu</button>
+              <label class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+                Nhập file JSON
+                <input type="file" accept=".json,application/json" class="hidden" onchange="importData(event)" />
+              </label>
+            </div>
+            <div class="pt-3 border-t border-[var(--border)]">
+              ${!confirmResetOpen ? `
+                <button type="button" onclick="confirmResetOpen=true; renderView();" class="px-4 py-2 rounded-xl text-xs font-semibold tint-error border border-[var(--border)]">Đặt lại toàn bộ tiến độ</button>
+              ` : `
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-medium">Bạn chắc chắn muốn xóa hết dữ liệu học tập?</span>
+                  <button type="button" onclick="resetAllData()" class="px-3 py-1.5 rounded-lg font-semibold" style="background:var(--error); color:var(--primary-foreground);">Xác nhận xóa</button>
+                  <button type="button" onclick="confirmResetOpen=false; renderView();" class="btn-secondary px-3 py-1.5 rounded-lg font-medium">Hủy</button>
+                </div>
+              `}
+            </div>
+          </div>
+
+          <div class="soft-card p-5 space-y-2 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <div class="text-sm font-bold text-[var(--foreground)]">Lộ trình mở rộng lên bản thương mại (Production)</div>
+            <p>Phiên bản này chạy hoàn toàn độc lập không cần backend để bạn dùng thử và chia sẻ ngay. Khi đưa lên app thật cho nhiều người học, có thể dễ dàng nâng cấp thêm:</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Đăng nhập &amp; đồng bộ dữ liệu đám mây (Supabase / Firebase / PostgreSQL).</li>
+              <li>Tích hợp AI API (Gemini / OpenAI) chấm chữa chi tiết từng câu Writing &amp; Speaking qua Speech-to-Text.</li>
+              <li>Kho đề thi &amp; audio bản quyền đầy đủ theo trang Admin CMS riêng.</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveProfile() {
+      state.profile.name = document.getElementById('set-name').value.trim() || 'Học viên';
+      state.profile.dailyHours = parseFloat(document.getElementById('set-hours').value);
+      state.profile.startBand = parseFloat(document.getElementById('set-start').value);
+      state.profile.targetBand = parseFloat(document.getElementById('set-target').value);
+      saveState();
+      updateChrome();
+      showToast('Đã lưu hồ sơ học tập!', 'success');
+    }
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `band8path-backup-${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file sao lưu JSON.', 'success');
+    }
+    function importData(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(reader.result);
+          if (!obj || !obj.profile) throw new Error('invalid');
+          state = { ...createDefaultState(), ...obj };
+          saveState();
+          updateChrome();
+          renderNav();
+          renderView();
+          showToast('Khôi phục dữ liệu thành công!', 'success');
+        } catch {
+          showToast('File JSON không hợp lệ.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+    function resetAllData() {
+      state = createDefaultState();
+      confirmResetOpen = false;
+      placementDraftAnswers = {};
+      practiceDraft = {};
+      latestWritingEval = null;
+      saveState();
+      updateChrome();
+      renderNav();
+      renderView();
+      showToast('Đã đặt lại toàn bộ tiến độ.', 'info');
+    }
+
+    /* ======================== MAIN RENDER DISPATCH ======================== */
+    function renderView() {
+      const container = document.getElementById('view-container');
+      const map = {
+        dashboard: renderDashboard,
+        roadmap: renderRoadmap,
+        placement: renderPlacement,
+        vocab: renderVocab,
+        practice: renderPractice,
+        writing: renderWriting,
+        speaking: renderSpeaking,
+        settings: renderSettings
+      };
+      const fn = map[state.activeTab] || renderDashboard;
+      container.innerHTML = fn();
+
+      // Bind dynamic listeners after render
+      const tp = document.getElementById('toggle-pending');
+      if (tp) tp.addEventListener('change', (e) => {
+        state.ui.roadmapOnlyPending = e.target.checked;
+        saveState();
+        renderView();
+      });
+      document.querySelectorAll('[data-daynote]').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          state.dayNotes[e.target.dataset.daynote] = e.target.value;
+          saveState();
+        });
+      });
+      document.querySelectorAll('[data-pq]').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          practiceDraft[e.target.dataset.pq] = e.target.value;
+        });
+      });
+    }
+
+    // Boot
+    document.getElementById('sidebar-quick-reset-demo').addEventListener('click', () => switchTab('settings'));
+    renderNav();
+    updateChrome();
+    renderView();
+  </script>
+</body>
+</html>
